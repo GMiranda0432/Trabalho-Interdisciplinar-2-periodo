@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<!-- Página "Visão Geral" (a home). Fica na raiz do projeto, por isso usa caminhos sem "../" -->
+
 <html lang="pt-br">
 <head>
-    <!-- Define a codificação dos caracteres como UTF-8 (aceita acentos) -->
+
     <meta charset="UTF-8">
-    <!-- Faz a página se ajustar à largura da tela (celular/tablet) -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Texto que aparece na aba do navegador -->
+
     <title>Visão Geral</title>
-    <!-- Carrega o CSS único de todo o sistema -->
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- O index.html é a própria tela de Visão Geral (não fica na pasta pags) -->
-    <!-- "app" é a grade que coloca o menu lateral (sidebar) à esquerda e o conteúdo à direita -->
+
+
     <div class="app">
-        <!-- Barra lateral de navegação presente em todas as telas -->
+
         <aside class="sidebar">
             <div class="logo">
                 <div class="logo-text">Pangeia</div>
@@ -23,7 +23,7 @@
             <p class="subtitulo">Gestão inteligente de corridas e atletas.</p>
             </div>
             <nav>
-                <!-- Cada <li> é um link do menu; "ativo" marca a página atual -->
+
                 <ul class="menu">
                     <li><a class="ativo" href="index.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg></span>Visão Geral</a></li>
                     <li><a href="pags/atletas.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"></path></svg></span>Atletas</a></li>
@@ -33,7 +33,7 @@
             </nav>
         </aside>
 
-        <!-- Área principal com o conteúdo da tela -->
+
         <main class="conteudo">
             <header class="cabecalho">
                 <div>
@@ -42,7 +42,7 @@
                 </div>
             </header>
 
-            <!-- Cartões com os totais; os <p> com id são preenchidos pelo script.js -->
+
             <section class="grade-dados">
                 <article class="cartao-dado">
                     <div class="cartao-dado-cabecalho">
@@ -55,7 +55,7 @@
                             </svg>
                         </span>
                     </div>
-                    <!-- O JS escreve aqui a quantidade de atletas -->
+
                     <p class="valor" id="quantidadeAtletas">0</p>
                 </article>
                 <article class="cartao-dado">
@@ -67,13 +67,13 @@
                             </svg>
                         </span>
                     </div>
-                    <!-- O JS escreve aqui a quantidade de competições -->
+
                     <p class="valor" id="quantidadeCompeticoes">0</p>
                 </article>
             </section>
 
             <h2 class="titulo-secao">Acesso Rápido</h2>
-            <!-- Atalhos: cada cartão é um link direto para uma tela de cadastro/relatório -->
+
             <section class="grade-acesso">
                 <a class="cartao-acesso" href="pags/cadastroAtleta.html">
                     <span class="icone" aria-hidden="true">
@@ -112,8 +112,7 @@
         </main>
     </div>
 
-    <!-- "type=module" permite usar import/export; aqui o script.js além das funções
-         comuns também roda a lógica dos contadores desta página -->
+
     <script type="module" src="js/script.js"></script>
 </body>
 </html>

@@ -21,8 +21,9 @@ No Visual Studio Code:
 ## Funcionalidades
 
 - **Visão geral:** apresenta os totais de atletas e competições e atalhos para as telas principais.
-- **Atletas:** cadastro, listagem, edição, exclusão, pesquisa por ID e filtro por modalidade.
+- **Atletas:** cadastro com CPF único, listagem, edição, exclusão, pesquisa por ID e filtro por modalidade.
 - **Competições:** cadastro, listagem, edição, exclusão, pesquisa por ID e filtro por tipo. Maratonas e Trail Running têm campos específicos.
+- **Confirmações:** alertas informam quando atletas ou competições são cadastrados, editados ou excluídos.
 - **Inscrições:** associa atletas a uma competição, mostrando atletas da modalidade correspondente e evitando inscrições duplicadas.
 - **Relatórios:** consulta participantes de uma competição e apresenta um resumo geral.
 

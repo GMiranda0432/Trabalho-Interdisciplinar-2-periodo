@@ -1,10 +1,7 @@
-/* ============================================================
-   Sistema de Gestão de Competições de Corridas
-   Design System extraído do Figma (Projeto Interdisciplinar)
-   ============================================================ */
+
 
 :root {
-    /* Cores */
+
     --amarelo: #f2b438;
     --preto: #000000;
     --verde-escuro: #16382c;
@@ -26,7 +23,7 @@
     --fundo: #f5f7f6;
     --branco: #ffffff;
 
-    /* Métricas */
+
     --sidebar: 260px;
     --raio: 8px;
     --altura-campo: 54px;
@@ -67,7 +64,7 @@ button {
     font-family: inherit;
 }
 
-/* ============================ Layout ============================ */
+
 .app {
     display: flex;
     min-height: 100vh;
@@ -80,7 +77,7 @@ button {
     padding: 39px 48px 56px;
 }
 
-/* ============================ Sidebar ============================ */
+
 .sidebar {
     position: fixed;
     top: 0;
@@ -162,7 +159,7 @@ button {
     font-weight: 600;
 }
 
-/* ============================ Cabeçalho da página ============================ */
+
 .cabecalho {
     display: flex;
     align-items: flex-start;
@@ -191,7 +188,7 @@ button {
     flex-shrink: 0;
 }
 
-/* ============================ Botões ============================ */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -240,7 +237,7 @@ button {
     width: 100%;
 }
 
-/* Botão de link (ações de tabela) */
+
 .acao {
     background: none;
     border: none;
@@ -266,7 +263,7 @@ button {
     text-decoration: underline;
 }
 
-/* ============================ Cartões (Visão Geral) ============================ */
+
 .grade-dados {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -387,7 +384,7 @@ button {
     color: var(--titulo);
 }
 
-/* ============================ Barra de ferramentas (listas) ============================ */
+
 .barra {
     display: flex;
     align-items: center;
@@ -405,7 +402,7 @@ button {
     flex-shrink: 0;
 }
 
-/* ============================ Campos ============================ */
+
 .campo {
     width: 100%;
     height: var(--altura-campo);
@@ -447,7 +444,7 @@ select.campo {
     cursor: pointer;
 }
 
-/* ============================ Tabelas ============================ */
+
 .tabela-caixa {
     background: var(--branco);
     border: 1px solid var(--cinza-borda);
@@ -494,7 +491,7 @@ tbody tr:hover td {
     gap: 24px;
 }
 
-/* Coluna da checkbox (tabela de inscrição) */
+
 .col-check {
     width: 56px;
     padding: 0 0 0 24px;
@@ -519,7 +516,7 @@ tbody tr:hover td {
     color: var(--cinza-label);
 }
 
-/* ============================ Formulários ============================ */
+
 .form-caixa {
     background: var(--branco);
     border: 1px solid var(--cinza-borda);
@@ -615,7 +612,7 @@ tbody tr:hover td {
     margin-top: 34px;
 }
 
-/* Seção de atletas da inscrição (começa desativada até escolher a competição) */
+
 .secao-atletas {
     margin-top: 30px;
 }
@@ -628,13 +625,13 @@ tbody tr:hover td {
     pointer-events: none;
 }
 
-/* Botão bloqueado (ex.: inscrição antes de escolher a competição) */
+
 .btn:disabled {
     opacity: .55;
     cursor: not-allowed;
 }
 
-/* ============================ Modal ============================ */
+
 .modal-fundo {
     position: fixed;
     inset: 0;
@@ -698,7 +695,7 @@ tbody tr:hover td {
     background: #f1f1f1;
 }
 
-/* ============================ Relatórios ============================ */
+
 .abas {
     display: flex;
     flex-wrap: wrap;
@@ -767,7 +764,7 @@ tbody tr:hover td {
     border-color: var(--verde-borda);
 }
 
-/* ============================ Responsividade ============================ */
+
 @media (max-width: 1100px) {
     .conteudo {
         padding: 32px 24px 48px;
