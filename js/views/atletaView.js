@@ -1,6 +1,8 @@
-import { View, calcularIdade, dataAproximada, mascararCpf } from "../script.js";
+import { View } from "./view.js";
+import { calcularIdade, mascararCpf } from "../nucleo/utils.js";
+import { modalidades } from "../nucleo/registroCompeticoes.js";
 
-/* View do Atleta — herda a base compartilhada (script.js) e só cuida do DOM.
+/* View do Atleta — herda a View base (js/views/view.js) e só cuida do DOM.
    Ou seja: é a única camada que lê e escreve no HTML desta tela. */
 class AtletaView extends View {
   lerIdAtleta() {
@@ -9,10 +11,11 @@ class AtletaView extends View {
   lerAtleta() {
     const nascimento = this.lerValor("#atletaNascimento");
     return {
-      nascimento: nascimento,
+      nascimento,
       idade: calcularIdade(nascimento),
       cpf: mascararCpf(this.lerValor("#atletaCpf")),
       nome: this.lerValor("#atletaNome"),
+      nacionalidade: this.lerValor("#atletaNacionalidade"),
       email: this.lerValor("#atletaEmail"),
       modalidade: this.lerValor("#atletaModalidade"),
       peso: Number(this.lerValor("#atletaPeso")),
@@ -31,30 +34,42 @@ class AtletaView extends View {
   lerModalidade() {
     return this.lerValor("#filtroModalidade");
   }
+  preencherModalidades(seletor, neutra) {
+    const opcoes = modalidades.map((modalidade) => {
+      const opcao = document.createElement("option");
+      opcao.value = modalidade.nome;
+      opcao.textContent = modalidade.nome;
+      return opcao;
+    });
+    this.preencherSelect(seletor, opcoes, neutra);
+  }
   preencherAtleta(atleta) {
     this.definirValor("#atletaId", atleta.id);
     this.definirValor("#atletaNome", atleta.nome);
     this.definirValor("#atletaCpf", atleta.cpf);
-    this.definirValor("#atletaNascimento", dataAproximada(atleta.idade));
+    this.definirValor("#atletaNascimento", atleta.nascimento);
+    this.definirValor("#atletaNacionalidade", atleta.nacionalidade);
     this.definirValor("#atletaEmail", atleta.email);
     this.definirValor("#atletaModalidade", atleta.modalidade);
     this.definirValor("#atletaPeso", atleta.peso);
   }
   mostrarTabela(atletas) {
-    this.preencherTabela("#listaAtletas", atletas, (a) => `
-      <tr>
-        <td>${this.escapar(a.id)}</td>
-        <td>${this.escapar(a.nome)}</td>
-        <td>${this.escapar(a.cpf)}</td>
-        <td>${this.escapar(a.idade)}</td>
-        <td>${this.escapar(a.modalidade)}</td>
-        <td>
-          <div class="col-acoes">
-            <a class="acao acao-editar" href="editAtleta.html?id=${encodeURIComponent(a.id)}">Editar</a>
-            <button class="acao acao-excluir" type="button" data-id="${this.escapar(a.id)}" data-nome="${this.escapar(a.nome)}">Excluir</button>
-          </div>
-        </td>
-      </tr>`, 6, "Nenhum atleta encontrado.");
+    this.preencherTabela("#listaAtletas", atletas, (atleta) => {
+      const editar = document.createElement("a");
+      editar.className = "acao acao-editar";
+      editar.href = `editAtleta.html?id=${encodeURIComponent(atleta.id)}`;
+      editar.textContent = "Editar";
+      const excluir = document.createElement("button");
+      excluir.className = "acao acao-excluir";
+      excluir.type = "button";
+      excluir.dataset.id = atleta.id;
+      excluir.dataset.nome = atleta.nome;
+      excluir.textContent = "Excluir";
+      const acoes = document.createElement("div");
+      acoes.className = "col-acoes";
+      acoes.append(editar, excluir);
+      return this.criarLinha([atleta.id, atleta.nome, atleta.cpf, atleta.idade, atleta.nacionalidade, atleta.modalidade, acoes]);
+    }, 7, "Nenhum atleta encontrado.");
   }
 
   mostrarResumo(exibidos, total) {

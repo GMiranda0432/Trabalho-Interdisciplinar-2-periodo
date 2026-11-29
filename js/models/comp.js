@@ -9,14 +9,20 @@ class Competicao {
   #local;
   #distancia;
   #altimetria;
-  constructor(id, horario, data, nome, local, distancia, altimetria) {
-    this.#id = id;
-    this.#horario = horario;
-    this.#data = data;
-    this.#nome = nome;
-    this.#local = local;
-    this.#distancia = distancia;
-    this.#altimetria = altimetria;
+  #maxParticipantes;
+  #horarioInicio;
+  #horarioFim;
+  constructor(dados) {
+    this.#id = Number(dados.id);
+    this.#horarioInicio = dados.horarioInicio ?? "";
+    this.#horarioFim = dados.horarioFim ?? "";
+    this.#horario = dados.horario ?? "";
+    this.#data = dados.data;
+    this.#nome = dados.nome;
+    this.#local = dados.local;
+    this.#distancia = Number(dados.distancia);
+    this.#altimetria = Number(dados.altimetria) || 0;
+    this.#maxParticipantes = Number(dados.maxParticipantes) || 100;
   }
   get id() {
     return this.#id;
@@ -25,10 +31,17 @@ class Competicao {
     this.#id = valor;
   }
   get horario() {
-    return this.#horario;
+    if (this.#horarioInicio && this.#horarioFim) return `${this.#horarioInicio} - ${this.#horarioFim}`;
+    return this.#horarioInicio || this.#horario;
   }
   set horario(valor) {
     this.#horario = valor;
+  }
+  get horarioInicio() {
+    return this.#horarioInicio || String(this.#horario).split(" - ")[0] || "";
+  }
+  get horarioFim() {
+    return this.#horarioFim || String(this.#horario).split(" - ")[1] || "";
   }
   get data() {
     return this.#data;
@@ -60,22 +73,33 @@ class Competicao {
   set altimetria(valor) {
     this.#altimetria = valor;
   }
+  get maxParticipantes() {
+    return this.#maxParticipantes;
+  }
+  set maxParticipantes(valor) {
+    this.#maxParticipantes = Number(valor);
+  }
   get modalidade() {
+    return "Maratona";
+  }
+  get tipo() {
     return "Maratona";
   }
   toJSON() {
     return {
       id: this.#id,
-      horario: this.#horario,
+      horarioInicio: this.horarioInicio,
+      horarioFim: this.horarioFim,
       data: this.#data,
       nome: this.#nome,
       local: this.#local,
       distancia: this.#distancia,
       altimetria: this.#altimetria,
+      maxParticipantes: this.#maxParticipantes,
     };
   }
   toString() {
-    return `Competicao{id=${this.#id}, horario='${this.#horario}', data='${this.#data}', nome='${this.#nome}', local='${this.#local}', distancia=${this.#distancia}, altimetria=${this.#altimetria}}`;
+    return `Competicao{id=${this.#id}, horario='${this.horario}', data='${this.#data}', nome='${this.#nome}', local='${this.#local}', distancia=${this.#distancia}, altimetria=${this.#altimetria}, maxParticipantes=${this.#maxParticipantes}}`;
   }
 }
 

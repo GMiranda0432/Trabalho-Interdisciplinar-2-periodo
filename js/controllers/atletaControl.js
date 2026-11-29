@@ -16,16 +16,24 @@ class AtletaController {
   }
 
   cadastrarAtleta(atleta) {
+    if (this.buscarAtleta(atleta.id)) throw new Error("Já existe um atleta com este ID.");
     this.#vetAtletas.push(atleta);
   }
   removerAtleta(id) {
-    this.#vetAtletas = this.#vetAtletas.filter((atleta) => atleta.id !== id);
+    const atleta = this.buscarAtleta(id);
+    this.#vetAtletas = this.#vetAtletas.filter((atleta) => Number(atleta.id) !== Number(id));
+    return atleta;
+  }
+  restaurarAtleta(atleta) {
+    if (!atleta || this.buscarAtleta(atleta.id) || this.cpfEmUso(atleta.cpf)) return false;
+    this.#vetAtletas.push(atleta);
+    return true;
   }
   buscarAtleta(id) {
-    return this.#vetAtletas.find((atleta) => atleta.id === id);
+    return this.#vetAtletas.find((atleta) => Number(atleta.id) === Number(id));
   }
   atualizarAtleta(id, atleta) {
-    const edicao = this.#vetAtletas.findIndex((atleta) => atleta.id === id);
+    const edicao = this.#vetAtletas.findIndex((atleta) => Number(atleta.id) === Number(id));
     if (edicao !== -1) {
       this.#vetAtletas[edicao] = atleta;
     }

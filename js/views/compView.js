@@ -1,6 +1,9 @@
-import { View, paraDataBr, paraDataIso } from "../script.js";
+/* View de Competição — herda a View base e cuida só do DOM desta tela:
+   lê o formulário, alterna os campos conforme a modalidade e desenha tabelas e resumos. */
+import { View } from "./view.js";
+import { paraDataBr, paraDataIso } from "../nucleo/utils.js";
+import { modalidades } from "../nucleo/registroCompeticoes.js";
 
-/* View da Competição — herda a base compartilhada (script.js) e só cuida do DOM */
 class CompView extends View {
   lerIdCompeticao() {
     return Number(this.lerValor("#compId"));
@@ -16,68 +19,110 @@ class CompView extends View {
     return this.lerValor("#filtroTipo");
   }
   lerCompeticao() {
-    const inicio = this.lerValor("#compHorario");
-    const fim = this.lerValor("#compHorarioFim");
-    const altimetriaInformada = this.lerValor("#compAltimetria") !== "";
+    const altimetriaTexto = this.lerValor("#compAltimetria");
+    const pontosTexto = this.lerValor("#compPontosHidratacao");
     return {
       tipo: this.lerTipo(),
-      horarioInicio: inicio,
-      horarioFim: fim,
-      horario: fim ? `${inicio} - ${fim}` : inicio,
-      data: paraDataBr(this.lerValor("#compData")),
+      horarioInicio: this.lerValor("#compHorario"),
+      horarioFim: this.lerValor("#compHorarioFim"),
+      data: this.lerValor("#compData"),
       nome: this.lerValor("#compNome"),
       local: this.lerValor("#compLocal"),
       distancia: Number(this.lerValor("#compDistancia")),
-      altimetria: Number(this.lerValor("#compAltimetria")),
-      altimetriaInformada: altimetriaInformada,
-      objetivo: this.lerValor("#compObjetivo"),
-      fechamentoVias: this.lerValor("#compFechamentoVias"),
-      pontosHidratacao: Number(this.lerValor("#compPontosHidratacao")),
-      checkPoint: this.lerValor("#compCheckPoint"),
-      grauDificuldade: this.lerValor("#compGrauDificuldade"),
-      climaEsperado: this.lerValor("#compClimaEsperado"),
+      altimetria: altimetriaTexto === "" ? 0 : Number(altimetriaTexto),
+      altimetriaInformada: altimetriaTexto !== "",
+      maxParticipantes: Number(this.lerValor("#compMaxParticipantes")),
+      pontosHidratacao: pontosTexto === "" ? "" : Number(pontosTexto),
+      ...Object.fromEntries(this.elementos("[data-campo-especifico]").map((campo) => [
+        campo.dataset.campoEspecifico,
+        campo.type === "number" && campo.value !== "" ? Number(campo.value) : campo.value.trim(),
+      ])),
     };
   }
-  alternarCamposTipo() {
-    const tipo = this.lerTipo();
-    const maratona = tipo !== "TrailRunning";
-    this.alternarClasse(".campos-maratona", "oculto", !maratona);
-    this.alternarClasse(".campos-trail", "oculto", maratona);
+
+  prepararTipos() {
+    this.preencherTipos("#tipo", "Escolha uma opção");
   }
+
+  preencherTipos(seletor, textoInicial) {
+    const opcoes = modalidades.map(({ tipo, nome }) => {
+      const opcao = document.createElement("option");
+      opcao.value = tipo;
+      opcao.textContent = nome;
+      return opcao;
+    });
+    this.preencherSelect(seletor, opcoes, textoInicial);
+  }
+
+  alternarCamposTipo() {
+    const area = this.elemento("#camposEspecificos");
+    const definicao = modalidades.find(({ tipo }) => tipo === this.lerTipo());
+    if (!area) return;
+    area.replaceChildren();
+    if (!definicao) return;
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = `Dados de ${definicao.nome}`;
+    const grade = document.createElement("div");
+    grade.className = "form-grade";
+    definicao.campos.forEach((campo) => {
+      const grupo = document.createElement("div");
+      grupo.className = "campo-grupo";
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.id = `campo-${campo.nome}`;
+      input.dataset.campoEspecifico = campo.nome;
+      input.className = "campo";
+      input.type = campo.tipo ?? "text";
+      input.placeholder = campo.exemplo ?? "";
+      if (campo.min !== undefined) input.min = campo.min;
+      if (campo.step !== undefined) input.step = campo.step;
+      label.htmlFor = input.id;
+      label.textContent = campo.rotulo;
+      grupo.append(label, input);
+      grade.append(grupo);
+    });
+    area.append(titulo, grade);
+  }
+
   preencherCompeticao(comp) {
-    const [inicio, fim] = String(comp.horario ?? "").split(" - ");
+    this.prepararTipos();
     this.definirValor("#compId", comp.id);
-    this.definirValor("#tipo", comp.constructor.name);
+    this.definirValor("#tipo", comp.tipo);
     this.definirValor("#compNome", comp.nome);
     this.definirValor("#compData", paraDataIso(comp.data));
     this.definirValor("#compLocal", comp.local);
-    this.definirValor("#compHorario", inicio ?? "");
-    this.definirValor("#compHorarioFim", fim ?? "");
+    this.definirValor("#compHorario", comp.horarioInicio);
+    this.definirValor("#compHorarioFim", comp.horarioFim);
     this.definirValor("#compDistancia", comp.distancia);
     this.definirValor("#compAltimetria", comp.altimetria);
-    this.definirValor("#compObjetivo", comp.objetivo ?? "");
-    this.definirValor("#compFechamentoVias", comp.fechamentoVias ?? "");
-    this.definirValor("#compPontosHidratacao", comp.pontosHidratacao ?? "");
-    this.definirValor("#compCheckPoint", comp.checkPoint ?? "");
-    this.definirValor("#compGrauDificuldade", comp.grauDificuldade ?? "");
-    this.definirValor("#compClimaEsperado", comp.climaEsperado ?? "");
+    this.definirValor("#compMaxParticipantes", comp.maxParticipantes);
     this.alternarCamposTipo();
+    modalidades.find(({ tipo }) => tipo === comp.tipo)?.campos.forEach((campo) => {
+      this.definirValor(`#campo-${campo.nome}`, comp[campo.nome]);
+    });
   }
+
   mostrarTabela(competicoes) {
-    this.preencherTabela("#listaCompeticoes", competicoes, (c) => `
-      <tr>
-        <td>${this.escapar(c.id)}</td>
-        <td>${this.escapar(c.nome)}</td>
-        <td>${this.escapar(c.local)}</td>
-        <td>${this.escapar(c.data)}</td>
-        <td>${this.escapar(c.modalidade)}</td>
-        <td>
-          <div class="col-acoes">
-            <a class="acao acao-editar" href="editComp.html?id=${encodeURIComponent(c.id)}">Editar</a>
-            <button class="acao acao-excluir" type="button" data-id="${this.escapar(c.id)}" data-nome="${this.escapar(c.nome)}">Excluir</button>
-          </div>
-        </td>
-      </tr>`, 6, "Nenhuma competição encontrada.");
+    this.preencherTabela("#listaCompeticoes", competicoes, (competicao) => {
+      const editar = document.createElement("a");
+      editar.className = "acao acao-editar";
+      editar.href = `editComp.html?id=${encodeURIComponent(competicao.id)}`;
+      editar.textContent = "Editar";
+      const excluir = document.createElement("button");
+      excluir.className = "acao acao-excluir";
+      excluir.type = "button";
+      excluir.dataset.id = competicao.id;
+      excluir.dataset.nome = competicao.nome;
+      excluir.textContent = "Excluir";
+      const acoes = document.createElement("div");
+      acoes.className = "col-acoes";
+      acoes.append(editar, excluir);
+      return this.criarLinha([
+        competicao.id, competicao.nome, competicao.local, paraDataBr(competicao.data),
+        competicao.modalidade, competicao.maxParticipantes, acoes,
+      ]);
+    }, 7, "Nenhuma competição encontrada.");
   }
 
   mostrarResumo(exibidos, total) {
@@ -89,34 +134,38 @@ class CompView extends View {
     this.abrirModal("#modalCompeticao");
   }
   mostrarParticipantes(atletas) {
-    this.preencherTabela("#tabelaParticipantes", atletas, (a) => `
-      <tr>
-        <td>${this.escapar(a.id)}</td>
-        <td>${this.escapar(a.nome)}</td>
-        <td>${this.escapar(a.idade)}</td>
-        <td>${this.escapar(a.modalidade)}</td>
-      </tr>`, 4, "Nenhum atleta inscrito nesta competição.");
+    this.preencherTabela("#tabelaParticipantes", atletas, (atleta) => (
+      this.criarLinha([atleta.id, atleta.nome, atleta.idade, atleta.nacionalidade, atleta.modalidade])
+    ), 5, "Nenhum atleta inscrito nesta competição.");
   }
 
   mostrarResumoCompeticao(comp, inscritos) {
     this.escrever("#relModalidade", comp ? comp.modalidade : "-");
     this.escrever("#relInscritos", inscritos);
-    this.escrever("#relData", comp ? comp.data : "-");
+    this.escrever("#relData", comp ? paraDataBr(comp.data) : "-");
     this.escrever("#relDistancia", comp ? `${comp.distancia} km` : "-");
     this.escrever("#relLocal", comp ? comp.local : "-");
+    this.escrever("#relLimite", comp ? comp.maxParticipantes : "-");
   }
 
   mostrarRelatorioGeral(itens, totais) {
     this.escrever("#geralCompeticoes", totais.competicoes);
     this.escrever("#geralAtletas", totais.atletas);
     this.escrever("#geralInscricoes", totais.inscricoes);
-    this.preencherTabela("#tabelaGeral", itens, (i) => `
-      <tr>
-        <td>${this.escapar(i.id)}</td>
-        <td>${this.escapar(i.nome)}</td>
-        <td>${this.escapar(i.modalidade)}</td>
-        <td>${this.escapar(i.inscritos)}</td>
-      </tr>`, 4, "Nenhuma competição cadastrada.");
+    this.preencherTabela("#tabelaGeral", itens, (item) => (
+      this.criarLinha([item.id, item.nome, item.modalidade, item.inscritos, item.vagas])
+    ), 5, "Nenhuma competição cadastrada.");
+  }
+
+  mostrarCompeticoesDoAtleta(competicoes) {
+    this.preencherTabela("#tabelaAtletaCompeticoes", competicoes, (competicao) => (
+      this.criarLinha([
+        competicao.id,
+        competicao.nome,
+        competicao.modalidade,
+        paraDataBr(competicao.data),
+      ])
+    ), 4, "Este atleta ainda não possui inscrições.");
   }
 }
 

@@ -1,6 +1,6 @@
-import { View } from "../script.js";
+import { View } from "./view.js";
 
-/* View da Inscrição — herda a base compartilhada (script.js) e só cuida do DOM.
+/* View da Inscrição — herda a View base (js/views/view.js) e só cuida do DOM.
    Responsável por: montar o select de competições, desenhar a lista de atletas
    com checkbox e ler quais atletas foram marcados. */
 class InscricaoView extends View {
@@ -11,17 +11,19 @@ class InscricaoView extends View {
     this.preencherTabela("#listaAtletasInscricao", [], () => "", 8, texto);
   }
   mostrarAtletas(atletas) {
-    this.preencherTabela("#listaAtletasInscricao", atletas, (atleta) => `
-      <tr>
-        <td><input class="check-atleta" type="checkbox" value="${this.escapar(atleta.id)}"></td>
-        <td>${this.escapar(atleta.id)}</td>
-        <td>${this.escapar(atleta.nome)}</td>
-        <td>${this.escapar(atleta.cpf)}</td>
-        <td>${this.escapar(atleta.idade)}</td>
-        <td>${this.escapar(atleta.email)}</td>
-        <td>${this.escapar(atleta.modalidade)}</td>
-        <td>${this.escapar(atleta.peso)}</td>
-      </tr>`, 8, "Nenhum atleta disponível para esta modalidade.");
+    this.preencherTabela("#listaAtletasInscricao", atletas, (atleta) => {
+      const checkbox = document.createElement("input");
+      checkbox.className = "check-atleta";
+      checkbox.type = "checkbox";
+      checkbox.value = atleta.id;
+      return this.criarLinha([
+        checkbox, atleta.id, atleta.nome, atleta.cpf, atleta.idade,
+        atleta.email, atleta.modalidade, atleta.peso,
+      ]);
+    }, 8, "Nenhum atleta disponível para esta modalidade.");
+  }
+  mostrarVagas(inscritos, limite) {
+    this.escrever("#resumoVagas", `${inscritos} de ${limite} vagas preenchidas`);
   }
   ativarBotao(ativo) {
     const botao = this.elemento("#btnInscrever");

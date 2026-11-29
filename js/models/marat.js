@@ -6,11 +6,11 @@ class Maratona extends Competicao {
   #objetivo;
   #fechamentoVias;
   #pontosHidratacao;
-  constructor(id, horario, data, nome, local, distancia, altimetria, objetivo, fechamentoVias, pontosHidratacao) {
-    super(id, horario, data, nome, local, distancia, altimetria);
-    this.#objetivo = objetivo;
-    this.#fechamentoVias = fechamentoVias;
-    this.#pontosHidratacao = pontosHidratacao;
+  constructor(dados) {
+    super(dados);
+    this.#objetivo = dados.objetivo ?? "";
+    this.#fechamentoVias = dados.fechamentoVias ?? "";
+    this.#pontosHidratacao = Number(dados.pontosHidratacao) || 0;
   }
   get objetivo() {
     return this.#objetivo;
@@ -29,6 +29,12 @@ class Maratona extends Competicao {
   }
   set pontosHidratacao(valor) {
     this.#pontosHidratacao = valor;
+  }
+  get tipo() {
+    return "Maratona";
+  }
+  get modalidade() {
+    return "Maratona";
   }
   toJSON() {
     return {

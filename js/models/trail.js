@@ -7,11 +7,11 @@ class TrailRunning extends Competicao {
   #checkPoint;
   #grauDificuldade;
   #climaEsperado;
-  constructor(id, horario, data, nome, local, distancia, altimetria, checkPoint, grauDificuldade, climaEsperado) {
-    super(id, horario, data, nome, local, distancia, altimetria);
-    this.#checkPoint = checkPoint;
-    this.#grauDificuldade = grauDificuldade;
-    this.#climaEsperado = climaEsperado;
+  constructor(dados) {
+    super(dados);
+    this.#checkPoint = dados.checkPoint ?? "";
+    this.#grauDificuldade = dados.grauDificuldade ?? "";
+    this.#climaEsperado = dados.climaEsperado ?? "";
   }
   get checkPoint() {
     return this.#checkPoint;
@@ -33,6 +33,9 @@ class TrailRunning extends Competicao {
   }
   get modalidade() {
     return "Trail Running";
+  }
+  get tipo() {
+    return "TrailRunning";
   }
   toJSON() {
     return {

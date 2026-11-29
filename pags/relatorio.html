@@ -10,21 +10,7 @@
 <body>
     <div class="app">
 
-        <aside class="sidebar">
-            <div class="logo">
-                <div class="logo-text">Pangeia</div>
-                <span class="barra-amarela" aria-hidden="true"></span>
-            <p class="subtitulo">Gestão inteligente de corridas e atletas.</p>
-            </div>
-            <nav>
-                <ul class="menu">
-                    <li><a href="../index.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg></span>Visão Geral</a></li>
-                    <li><a href="atletas.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"></path></svg></span>Atletas</a></li>
-                    <li><a href="comps.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v5m-4 3h8m-7-3h6"></path></svg></span>Competições</a></li>
-                    <li><a class="ativo" href="relatorio.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 17v-5m6 5V7m6 10v-8"></path></svg></span>Relatórios</a></li>
-                </ul>
-            </nav>
-        </aside>
+        <aside id="sidebarMount" class="sidebar"></aside>
 
         <main class="conteudo">
             <header class="cabecalho">
@@ -37,6 +23,7 @@
 
             <div class="abas">
                 <button class="aba ativa" id="abaCompeticao" type="button">Por competição</button>
+                <button class="aba" id="abaAtleta" type="button">Por atleta</button>
                 <button class="aba" id="abaGeral" type="button">Relatório Geral</button>
             </div>
 
@@ -51,7 +38,7 @@
                 </div>
 
 
-                <div class="destaque" style="margin-top: 40px;">
+                <div class="destaque destaque--espacado">
                     <article class="cartao-dado">
                         <span class="rotulo">Modalidade</span>
                         <p class="valor" id="relModalidade">-</p>
@@ -72,6 +59,10 @@
                         <span class="rotulo">Local</span>
                         <p class="valor" id="relLocal">-</p>
                     </article>
+                    <article class="cartao-dado">
+                        <span class="rotulo">Limite de participantes</span>
+                        <p class="valor" id="relLimite">-</p>
+                    </article>
                 </div>
 
                 <h2 class="titulo-secao">Participantes</h2>
@@ -83,6 +74,7 @@
                                     <th>ID</th>
                                     <th>Nome</th>
                                     <th>Idade</th>
+                                    <th>Nacionalidade</th>
                                     <th>Modalidade</th>
                                 </tr>
                             </thead>
@@ -93,6 +85,31 @@
                 </div>
             </section>
 
+
+            <section id="painelAtleta" class="oculto">
+                <div class="campo-grupo">
+                    <label for="relAtleta">Selecione o atleta</label>
+                    <select class="campo" id="relAtleta">
+                        <option value="">Selecione o atleta</option>
+                    </select>
+                </div>
+                <h2 class="titulo-secao">Competições do atleta</h2>
+                <div class="tabela-caixa">
+                    <div class="tabela-rolagem">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Competição</th>
+                                    <th>Modalidade</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaAtletaCompeticoes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
 
             <section id="painelGeral" class="oculto">
 
@@ -121,6 +138,7 @@
                                     <th>Competição</th>
                                     <th>Modalidade</th>
                                     <th>Inscritos</th>
+                                    <th>Vagas disponíveis</th>
                                 </tr>
                             </thead>
 

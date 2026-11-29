@@ -5,11 +5,15 @@
    3) O usuário marca vários atletas (checkbox) e clica em "Realizar Inscrição" (em lote).
    A relação é gravada em localStorage na chave "inscricoes" como { competicaoId, atletaId }. */
 import InscricaoView from "../views/inscricaoView.js";
-import { carregarSistema, Armazenamento, criarInscricao, tratarErroCarregamento } from "../script.js";
+import { carregarSistema } from "../nucleo/sistema.js";
+import { Armazenamento } from "../nucleo/armazenamento.js";
+import { iniciarSite, notificar, notificarDepoisDaNavegacao, tratarErroCarregamento } from "../nucleo/site.js";
 const view = new InscricaoView();
-let atletaControl;   // controlador de atletas
-let compControl;     // controlador de competições
-let inscricoes = []; // pares { competicaoId, atletaId } já existentes
+let atletaControl;
+let compControl;
+let inscricaoControl;
+iniciarSite();
+
 function mostrarEstadoVazio() {
   view.ativarSecao(false);
   view.mostrarMensagemAtletas("Selecione uma competição para ver os atletas disponíveis.");
@@ -22,11 +26,18 @@ function mostrarAtletasDaCompeticao() {
   if (!competicao) {
     mostrarEstadoVazio();
   } else {
-    const modalidade = competicao.modalidade;
-    const atletasFiltrados = atletaControl.filtrarPorModalidade(modalidade);
+    const jaInscritos = new Set(
+      inscricaoControl.atletasDaCompeticao(competicaoId, atletaControl).map((atleta) => atleta.id)
+    );
+    const inscritos = inscricaoControl.contarInscritos(competicaoId);
+    const disponiveis = atletaControl.filtrarPorModalidade(competicao.modalidade)
+      .filter((atleta) => !jaInscritos.has(atleta.id));
+    const vagas = Math.max(0, competicao.maxParticipantes - inscritos);
     view.ativarSecao(true);
-    view.mostrarAtletas(atletasFiltrados);
-    view.ativarBotao(true);
+    view.mostrarAtletas(vagas > 0 ? disponiveis : []);
+    view.mostrarVagas(inscritos, competicao.maxParticipantes);
+    view.ativarBotao(vagas > 0 && disponiveis.length > 0);
+    if (vagas === 0) view.mostrarMensagemAtletas("Esta competição atingiu o limite de participantes.");
   }
 }
 function realizarInscricao(evento) {
@@ -34,30 +45,24 @@ function realizarInscricao(evento) {
   const competicaoId = Number(view.lerValor("#competicao"));
   const atletasSelecionados = view.lerAtletasSelecionados();
   if (!competicaoId) {
-    alert("Selecione uma competição.");
+    notificar("Selecione uma competição.", { tipo: "erro" });
   } else if (atletasSelecionados.length === 0) {
-    alert("Selecione pelo menos um atleta para inscrever.");
+    notificar("Selecione pelo menos um atleta para inscrever.", { tipo: "erro" });
   } else {
-    let novas = 0;
-    let repetidas = 0;
-    atletasSelecionados.forEach((atletaId) => {
-      const duplicada = inscricoes.some(
-        (i) => Number(i.competicaoId) === competicaoId && Number(i.atletaId) === atletaId
-      );
-      if (duplicada) {
-        repetidas++;
-      } else {
-        inscricoes.push(criarInscricao(competicaoId, atletaId));
-        novas++;
-      }
-    });
-    Armazenamento.salvar({ inscricoes: inscricoes });
-    let mensagem = `${novas} atleta(s) inscrito(s) com sucesso.`;
-    if (repetidas > 0) {
-      mensagem += ` ${repetidas} já estava(m) inscrito(s) e foi(ram) ignorado(s).`;
+    const competicao = compControl.buscarCompeticao(competicaoId);
+    const atletas = atletasSelecionados.map((id) => atletaControl.buscarAtleta(id)).filter(Boolean);
+    const resultado = inscricaoControl.inscrever(competicao, atletas);
+    if (resultado.novas === 0) {
+      notificar("Não foi possível concluir: confira a modalidade e as vagas disponíveis.", { tipo: "erro" });
+      mostrarAtletasDaCompeticao();
+      return;
     }
-    alert(mensagem);
-    window.location.href = "relatorio.html";
+    Armazenamento.salvar({ inscricoes: inscricaoControl.inscricoes });
+    let mensagem = `${resultado.novas} atleta(s) inscrito(s) com sucesso.`;
+    if (resultado.duplicadas) mensagem += ` ${resultado.duplicadas} inscrição(ões) duplicada(s) ignorada(s).`;
+    if (resultado.incompativeis) mensagem += ` ${resultado.incompativeis} atleta(s) de modalidade incompatível ignorado(s).`;
+    if (resultado.semVaga) mensagem += ` ${resultado.semVaga} atleta(s) não inscrito(s) por falta de vagas.`;
+    notificarDepoisDaNavegacao("relatorio.html", mensagem);
   }
 }
 
@@ -65,7 +70,7 @@ async function iniciar() {
   const sistema = await carregarSistema("../data/dados.json");
   atletaControl = sistema.atletaControl;
   compControl = sistema.compControl;
-  inscricoes = sistema.dados.inscricoes ?? [];
+  inscricaoControl = sistema.inscricaoControl;
   view.preencherCompeticoes(compControl.vetCompeticoes);
   mostrarEstadoVazio();
   view.ligar("#competicao", "change", mostrarAtletasDaCompeticao);

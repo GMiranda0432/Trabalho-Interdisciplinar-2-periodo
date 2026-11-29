@@ -5,6 +5,7 @@
       "idade": 32,
       "cpf": "111.111.111-11",
       "nome": "Ana Souza",
+      "nacionalidade": "Brasileira",
       "email": "ana.souza@email.com",
       "modalidade": "Maratona",
       "peso": 58.5
@@ -14,6 +15,7 @@
       "idade": 41,
       "cpf": "222.222.222-22",
       "nome": "Bruno Lima",
+      "nacionalidade": "Brasileira",
       "email": "bruno.lima@email.com",
       "modalidade": "Maratona",
       "peso": 74.2
@@ -23,6 +25,7 @@
       "idade": 27,
       "cpf": "333.333.333-33",
       "nome": "Carla Dias",
+      "nacionalidade": "Brasileira",
       "email": "carla.dias@email.com",
       "modalidade": "Trail Running",
       "peso": 60.0
@@ -32,6 +35,7 @@
       "idade": 35,
       "cpf": "444.444.444-44",
       "nome": "Diego Alves",
+      "nacionalidade": "Brasileira",
       "email": "diego.alves@email.com",
       "modalidade": "Trail Running",
       "peso": 68.7
@@ -41,6 +45,7 @@
     {
       "tipo": "Maratona",
       "id": 1,
+      "maxParticipantes": 500,
       "horario": "07:00",
       "data": "15/03/2026",
       "nome": "Maratona de Vitoria",
@@ -54,6 +59,7 @@
     {
       "tipo": "Maratona",
       "id": 2,
+      "maxParticipantes": 300,
       "horario": "06:30",
       "data": "10/05/2026",
       "nome": "Maratona do Litoral",
@@ -67,6 +73,7 @@
     {
       "tipo": "TrailRunning",
       "id": 3,
+      "maxParticipantes": 200,
       "horario": "08:00",
       "data": "21/06/2026",
       "nome": "Trail das Pedras",
@@ -80,6 +87,7 @@
     {
       "tipo": "TrailRunning",
       "id": 4,
+      "maxParticipantes": 150,
       "horario": "05:00",
       "data": "12/09/2026",
       "nome": "Ultra Trail Capixaba",

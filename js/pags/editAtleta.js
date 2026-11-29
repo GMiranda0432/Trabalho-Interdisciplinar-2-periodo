@@ -1,7 +1,11 @@
 /* Página Editar Atleta — carrega o atleta da URL, valida, atualiza e persiste */
 import AtletaView from "../views/atletaView.js";
-import { carregarSistema, Armazenamento, criarAtleta, validarAtleta, tratarErroCarregamento } from "../script.js";
+import { carregarSistema, criarAtleta } from "../nucleo/sistema.js";
+import { Armazenamento } from "../nucleo/armazenamento.js";
+import { validarAtleta } from "../nucleo/utils.js";
+import { iniciarSite, notificar, notificarDepoisDaNavegacao, tratarErroCarregamento } from "../nucleo/site.js";
 const view = new AtletaView();
+iniciarSite();
 
 // Carrega o atleta indicado na URL e impede salvar um CPF que pertença a outra pessoa.
 async function iniciar() {
@@ -9,6 +13,7 @@ async function iniciar() {
   const id = view.lerIdDaUrl();
   const atleta = atletaControl.buscarAtleta(id);
   if (atleta) {
+    view.preencherModalidades("#atletaModalidade", "Selecione a modalidade");
     view.preencherAtleta(atleta);
     view.aplicarMascaraCpf();
     view.ligar("#formAtleta", "submit", (e) => {
@@ -16,22 +21,20 @@ async function iniciar() {
       const dados = view.lerAtleta();
       const erro = validarAtleta(dados);
       if (erro) {
-        alert(erro);
+        notificar(erro, { tipo: "erro" });
       } else {
         const idAtual = view.lerIdAtleta();
         if (atletaControl.cpfEmUso(dados.cpf, idAtual)) {
-          alert("Já existe um atleta cadastrado com este CPF.");
+          notificar("Já existe um atleta cadastrado com este CPF.", { tipo: "erro" });
         } else {
           atletaControl.atualizarAtleta(idAtual, criarAtleta({ ...dados, id: idAtual }));
           Armazenamento.salvar({ atletas: atletaControl.vetAtletas });
-          alert("Atleta atualizado com sucesso.");
-          window.location.href = "atletas.html";
+          notificarDepoisDaNavegacao("atletas.html", "Atleta atualizado com sucesso.");
         }
       }
     });
   } else {
-    alert("Atleta não encontrado.");
-    window.location.href = "atletas.html";
+    notificarDepoisDaNavegacao("atletas.html", "Atleta não encontrado.", "erro");
   }
 }
 

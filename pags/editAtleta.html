@@ -9,21 +9,7 @@
 </head>
 <body>
     <div class="app">
-        <aside class="sidebar">
-            <div class="logo">
-                <div class="logo-text">Pangeia</div>
-                <span class="barra-amarela" aria-hidden="true"></span>
-            <p class="subtitulo">Gestão inteligente de corridas e atletas.</p>
-            </div>
-            <nav>
-                <ul class="menu">
-                    <li><a href="../index.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg></span>Visão Geral</a></li>
-                    <li><a class="ativo" href="atletas.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"></path></svg></span>Atletas</a></li>
-                    <li><a href="comps.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v5m-4 3h8m-7-3h6"></path></svg></span>Competições</a></li>
-                    <li><a href="relatorio.html"><span class="nav-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 17v-5m6 5V7m6 10v-8"></path></svg></span>Relatórios</a></li>
-                </ul>
-            </nav>
-        </aside>
+        <aside id="sidebarMount" class="sidebar"></aside>
 
         <main class="conteudo">
             <header class="cabecalho">
@@ -41,32 +27,33 @@
                         <input id="atletaId" type="hidden">
                         <div class="campo-grupo largura-total">
                             <label for="atletaNome">Nome Completo <span class="obrig">*</span></label>
-                            <input class="campo" id="atletaNome" type="text" placeholder="Informe o nome completo">
+                            <input class="campo" id="atletaNome" type="text" placeholder="Informe o nome completo" required>
                         </div>
                         <div class="campo-grupo">
                             <label for="atletaCpf">CPF <span class="obrig">*</span></label>
 
-                            <input class="campo" id="atletaCpf" type="text" placeholder="000.000.000-00">
+                            <input class="campo" id="atletaCpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
                         </div>
                         <div class="campo-grupo">
                             <label for="atletaNascimento">Data de Nascimento <span class="obrig">*</span></label>
-                            <input class="campo" id="atletaNascimento" type="date">
+                            <input class="campo" id="atletaNascimento" type="date" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="atletaNacionalidade">Nacionalidade <span class="obrig">*</span></label>
+                            <input class="campo" id="atletaNacionalidade" type="text" placeholder="Ex.: Brasileira" required>
                         </div>
                         <div class="campo-grupo largura-total">
                             <label for="atletaEmail">E-mail <span class="obrig">*</span></label>
-                            <input class="campo" id="atletaEmail" type="email" placeholder="nome@dominio.com">
+                            <input class="campo" id="atletaEmail" type="email" placeholder="nome@dominio.com" required>
                         </div>
                         <div class="campo-grupo">
                             <label for="atletaModalidade">Modalidade <span class="obrig">*</span></label>
-                            <select class="campo" id="atletaModalidade">
-                                <option value="">Selecione a modalidade</option>
-                                <option value="Maratona">Maratona</option>
-                                <option value="Trail Running">Trail Running</option>
-                            </select>
+                            <!-- As modalidades são preenchidas pelo JavaScript. -->
+                            <select class="campo" id="atletaModalidade"></select>
                         </div>
                         <div class="campo-grupo">
                             <label for="atletaPeso">Peso (kg) <span class="obrig">*</span></label>
-                            <input class="campo" id="atletaPeso" type="number" step="0.1" min="0" placeholder="Informe o peso">
+                            <input class="campo" id="atletaPeso" type="number" step="0.1" min="0.1" placeholder="Informe o peso" required>
                         </div>
                     </div>
                     <p class="nota-obrig"><span class="obrig">*</span> Campos Obrigatórios</p>

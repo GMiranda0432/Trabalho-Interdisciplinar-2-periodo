@@ -1,22 +1,26 @@
 /* Model Atleta — representa um atleta.
    Usa encapsulamento: os campos são privados (#) e só podem ser lidos/alterados
    pelos getters e setters. Este arquivo é só dados/regras: NÃO mexe no HTML. */
+import { calcularIdade } from "../nucleo/utils.js";
+
 class Atleta {
   #id;
-  #idade;
+  #nascimento;
   #cpf;
   #nome;
+  #nacionalidade;
   #email;
   #modalidade;
   #peso;
-  constructor(id, idade, cpf, nome, email, modalidade, peso) {
-    this.#id = id;
-    this.#idade = idade;
-    this.#cpf = cpf;
-    this.#nome = nome;
-    this.#email = email;
-    this.#modalidade = modalidade;
-    this.#peso = peso;
+  constructor(dados) {
+    this.#id = Number(dados.id);
+    this.#nascimento = dados.nascimento;
+    this.#cpf = dados.cpf;
+    this.#nome = dados.nome;
+    this.#nacionalidade = dados.nacionalidade ?? "Brasileira";
+    this.#email = dados.email;
+    this.#modalidade = dados.modalidade;
+    this.#peso = Number(dados.peso);
   }
   get id() {
     return this.#id;
@@ -25,10 +29,13 @@ class Atleta {
     this.#id = valor;
   }
   get idade() {
-    return this.#idade;
+    return calcularIdade(this.#nascimento);
   }
-  set idade(valor) {
-    this.#idade = valor;
+  get nascimento() {
+    return this.#nascimento;
+  }
+  set nascimento(valor) {
+    this.#nascimento = valor;
   }
   get cpf() {
     return this.#cpf;
@@ -41,6 +48,12 @@ class Atleta {
   }
   set nome(valor) {
     this.#nome = valor;
+  }
+  get nacionalidade() {
+    return this.#nacionalidade;
+  }
+  set nacionalidade(valor) {
+    this.#nacionalidade = valor;
   }
   get email() {
     return this.#email;
@@ -63,16 +76,17 @@ class Atleta {
   toJSON() {
     return {
       id: this.#id,
-      idade: this.#idade,
+      nascimento: this.#nascimento,
       cpf: this.#cpf,
       nome: this.#nome,
+      nacionalidade: this.#nacionalidade,
       email: this.#email,
       modalidade: this.#modalidade,
       peso: this.#peso,
     };
   }
   toString() {
-    return `Atleta{id=${this.#id}, idade=${this.#idade}, cpf='${this.#cpf}', nome='${this.#nome}', email='${this.#email}', modalidade='${this.#modalidade}', peso=${this.#peso}}`;
+    return `Atleta{id=${this.#id}, idade=${this.idade}, cpf='${this.#cpf}', nome='${this.#nome}', nacionalidade='${this.#nacionalidade}', email='${this.#email}', modalidade='${this.#modalidade}', peso=${this.#peso}}`;
   }
 }
 

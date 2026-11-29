@@ -1,10 +1,13 @@
 /* Página Atletas — liga a AtletaView ao AtletaController (listagem + modal de exclusão) */
 import AtletaView from "../views/atletaView.js";
-import { carregarSistema, Armazenamento, tratarErroCarregamento } from "../script.js";
+import { carregarSistema } from "../nucleo/sistema.js";
+import { Armazenamento } from "../nucleo/armazenamento.js";
+import { iniciarSite, notificar, tratarErroCarregamento } from "../nucleo/site.js";
 const view = new AtletaView();
 let atletaControl;
-let inscricoes = [];
+let inscricaoControl;
 let idExclusao = null;
+iniciarSite();
 
 // Aplica busca e filtro antes de atualizar a tabela e o resumo da listagem.
 function listar() {
@@ -18,19 +21,39 @@ function listar() {
 
 // Exclui o atleta e suas inscrições, persiste as listas e confirma a ação ao usuário.
 function excluir() {
-  atletaControl.removerAtleta(idExclusao);
-  inscricoes = inscricoes.filter((i) => Number(i.atletaId) !== idExclusao);
-  Armazenamento.salvar({ atletas: atletaControl.vetAtletas, inscricoes });
+  const atletaRemovido = atletaControl.removerAtleta(idExclusao);
+  const inscricoesRemovidas = inscricaoControl.removerDoAtleta(idExclusao);
+  Armazenamento.salvar({
+    atletas: atletaControl.vetAtletas,
+    inscricoes: inscricaoControl.inscricoes,
+  });
   view.fecharModal("#modalAtleta");
-  alert("Atleta excluído com sucesso.");
   listar();
+  notificar(`Atleta ${atletaRemovido.nome} excluído.`, {
+    tipo: "aviso",
+    duracao: 7000,
+    acao: () => {
+      if (!atletaControl.restaurarAtleta(atletaRemovido)) {
+        notificar("Não foi possível desfazer: o ID ou CPF já está em uso. As inscrições não foram restauradas.", { tipo: "erro" });
+        return;
+      }
+      inscricaoControl.restaurar(inscricoesRemovidas);
+      Armazenamento.salvar({
+        atletas: atletaControl.vetAtletas,
+        inscricoes: inscricaoControl.inscricoes,
+      });
+      listar();
+      notificar("Exclusão desfeita.");
+    },
+  });
 }
 
 // Carrega os dados, prepara a listagem e conecta os filtros e a confirmação de exclusão.
 async function iniciar() {
   const sistema = await carregarSistema("../data/dados.json");
   atletaControl = sistema.atletaControl;
-  inscricoes = sistema.dados.inscricoes ?? [];
+  inscricaoControl = sistema.inscricaoControl;
+  view.preencherModalidades("#filtroModalidade", "Todas as modalidades");
   listar();
   view.ligar("#buscaId", "input", listar);
   view.ligar("#filtroModalidade", "change", listar);

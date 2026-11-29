@@ -1,11 +1,16 @@
 /* Página Edição de Competições — carrega a competição da URL, valida, atualiza e persiste */
 import CompView from "../views/compView.js";
-import { carregarSistema, Armazenamento, criarCompeticao, validarCompeticao, tratarErroCarregamento } from "../script.js";
+import { carregarSistema } from "../nucleo/sistema.js";
+import { Armazenamento } from "../nucleo/armazenamento.js";
+import { criarCompeticao } from "../nucleo/registroCompeticoes.js";
+import { validarCompeticao } from "../nucleo/utils.js";
+import { iniciarSite, notificar, notificarDepoisDaNavegacao, tratarErroCarregamento } from "../nucleo/site.js";
 const view = new CompView();
+iniciarSite();
 
 // Carrega a competição indicada na URL e conecta a validação e persistência da edição.
 async function iniciar() {
-  const { compControl } = await carregarSistema("../data/dados.json");
+  const { atletaControl, compControl, inscricaoControl } = await carregarSistema("../data/dados.json");
   const id = view.lerIdDaUrl();
   const comp = compControl.buscarCompeticao(id);
   if (comp) {
@@ -16,18 +21,29 @@ async function iniciar() {
       const dados = view.lerCompeticao();
       const erro = validarCompeticao(dados);
       if (erro) {
-        alert(erro);
+        notificar(erro, { tipo: "erro" });
       } else {
         const idAtual = view.lerIdCompeticao();
-        compControl.atualizarCompeticao(idAtual, criarCompeticao({ ...dados, id: idAtual }));
+        const inscritos = inscricaoControl.contarInscritos(idAtual);
+        if (inscritos > dados.maxParticipantes) {
+          notificar(`O limite não pode ser menor que os ${inscritos} atletas já inscritos.`, { tipo: "erro" });
+          return;
+        }
+        const atualizada = criarCompeticao({ ...dados, id: idAtual });
+        const modalidadeIncompativel = inscricaoControl
+          .atletasDaCompeticao(idAtual, atletaControl)
+          .some((atleta) => atleta.modalidade !== atualizada.modalidade);
+        if (modalidadeIncompativel) {
+          notificar("Não é possível alterar a modalidade: há atletas inscritos em outra modalidade.", { tipo: "erro" });
+          return;
+        }
+        compControl.atualizarCompeticao(idAtual, atualizada);
         Armazenamento.salvar({ competicoes: compControl.vetCompeticoes });
-        alert("Competição atualizada com sucesso.");
-        window.location.href = "comps.html";
+        notificarDepoisDaNavegacao("comps.html", "Competição atualizada com sucesso.");
       }
     });
   } else {
-    alert("Competição não encontrada.");
-    window.location.href = "comps.html";
+    notificarDepoisDaNavegacao("comps.html", "Competição não encontrada.", "erro");
   }
 }
 

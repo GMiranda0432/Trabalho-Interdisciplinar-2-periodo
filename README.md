@@ -18,30 +18,46 @@ No Visual Studio Code:
 2. Inicie um servidor local, por exemplo, com a extensão **Live Server**.
 3. Abra o [`index.html`](./index.html) pelo servidor.
 
+## Executar os testes
+
+Com o Node.js instalado, execute na pasta do projeto:
+
+```bash
+npm test
+```
+
+Os testes usam o módulo nativo `node:test` e não exigem dependências externas.
+
 ## Funcionalidades
 
 - **Visão geral:** apresenta os totais de atletas e competições e atalhos para as telas principais.
-- **Atletas:** cadastro com CPF único, listagem, edição, exclusão, pesquisa por ID e filtro por modalidade.
-- **Competições:** cadastro, listagem, edição, exclusão, pesquisa por ID e filtro por tipo. Maratonas e Trail Running têm campos específicos.
-- **Confirmações:** alertas informam quando atletas ou competições são cadastrados, editados ou excluídos.
-- **Inscrições:** associa atletas a uma competição, mostrando atletas da modalidade correspondente e evitando inscrições duplicadas.
-- **Relatórios:** consulta participantes de uma competição e apresenta um resumo geral.
+- **Atletas:** cadastro com CPF único, nacionalidade e modalidade; listagem, edição, exclusão, pesquisa por ID e filtro por modalidade.
+- **Competições:** cadastro com limite de participantes, listagem, edição, exclusão, pesquisa por ID e filtro por modalidade. Maratonas e Trail Running apresentam campos específicos.
+- **Inscrições:** associação entre atletas e competições; a tela filtra atletas por modalidade e considera vagas restantes. Inscrições duplicadas, incompatíveis ou acima do limite são impedidas ou informadas.
+- **Relatórios:** consulta participantes e resumo por competição, consulta competições de um atleta e comparação geral das competições.
+- **Ajuda e atalhos:** a central de ajuda informa os atalhos de navegação. Use `Alt+1` a `Alt+4` para abrir as telas principais, `Ctrl+/` para abrir a ajuda e `Esc` para fechá-la.
+- **Notificações:** cadastro, edição e inscrição exibem confirmação. Exclusões de atletas e competições podem ser desfeitas pela notificação durante até sete segundos; a ação não é oferecida após um cadastro.
 
 ## Organização do código
 
 O projeto segue uma organização inspirada no padrão MVC:
 
 - [`js/models/`](./js/models/): classes de domínio, como `Atleta`, `Competicao`, `Maratona` e `TrailRunning`.
-- [`js/controllers/`](./js/controllers/): operações sobre as listas de atletas e competições, incluindo cadastro, consulta, atualização, remoção e filtros.
+- [`js/controllers/`](./js/controllers/): operações sobre atletas, competições e inscrições, incluindo cadastro, consulta, atualização, remoção e filtros.
 - [`js/views/`](./js/views/): leitura de formulários e atualização dos elementos da página.
-- [`js/pags/`](./js/pags/): scripts que conectam a View e o Controller de cada tela.
-- [`js/script.js`](./js/script.js): funções compartilhadas, validações, carregamento, persistência e a classe base `View`.
+- [`js/pags/`](./js/pags/): scripts que conectam a View, os Controllers e os eventos de cada tela.
+- [`js/nucleo/`](./js/nucleo/): módulos compartilhados por todas as telas — validações e formatação (`utils.js`), persistência no `localStorage` (`armazenamento.js`), montagem do sistema (`sistema.js`), registro das modalidades (`registroCompeticoes.js`) e recursos do site, como menu, ajuda e notificações (`site.js`).
 - [`pags/`](./pags/): páginas HTML secundárias.
 - [`css/style.css`](./css/style.css): estilos compartilhados.
 - [`data/dados.json`](./data/dados.json): dados de exemplo carregados na primeira execução.
+- [`tests/`](./tests/): testes automatizados das regras de domínio, validação, persistência e inscrições.
 - [`docs/diagramaCorridas.png`](./docs/diagramaCorridas.png): diagrama de classes do projeto.
 
 Os campos dos models são privados e acessados por getters e setters. `Maratona` e `TrailRunning` herdam os dados comuns de `Competicao` e acrescentam seus próprios dados.
+
+### Adicionar uma modalidade
+
+As modalidades são declaradas em `js/nucleo/registroCompeticoes.js`, com seu identificador, rótulo e classe. Para incluir uma nova modalidade, crie uma classe que estenda `Competicao` em `js/models/`, registre-a nesse arquivo e adicione seus campos específicos ao formulário e à View de competição. O cadastro, a hidratação dos dados e os filtros usam esse registro em vez de depender do nome interno da classe.
 
 ## Dados e persistência
 
@@ -57,3 +73,5 @@ Para voltar aos dados iniciais, limpe no armazenamento local do navegador as cha
 - CSS
 - JavaScript com módulos ES
 - `localStorage` e `fetch` para persistência e carga inicial dos dados
+
+Os identificadores continuam incrementais: cada novo atleta ou competição recebe um valor maior que o maior ID existente. Os dados antigos de atleta e competição são adaptados durante a leitura quando não incluem campos adicionados posteriormente.
