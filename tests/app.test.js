@@ -11,6 +11,7 @@ import {
 import { Armazenamento } from "../js/nucleo/armazenamento.js";
 import { criarAtleta, carregarSistema } from "../js/nucleo/sistema.js";
 import { criarCompeticao, hidratarCompeticao, modalidades } from "../js/nucleo/registroCompeticoes.js";
+import { urlDaPagina } from "../js/nucleo/site.js";
 import InscricaoController from "../js/controllers/inscricaoControl.js";
 import AtletaController from "../js/controllers/atletaControl.js";
 import CompeticaoController from "../js/controllers/compControl.js";
@@ -40,6 +41,11 @@ const atletaValido = {
   email: "joana@example.com",
   peso: 62,
 };
+
+test("resolve páginas do menu e dos atalhos a partir da raiz do projeto", () => {
+  assert.equal(urlDaPagina("index.html"), new URL("../index.html", import.meta.url).href);
+  assert.equal(urlDaPagina("pags/atletas.html"), new URL("../pags/atletas.html", import.meta.url).href);
+});
 
 test("valida datas reais e calcula idade a partir do nascimento", () => {
   assert.equal(dataCompleta("2000-02-29"), true);

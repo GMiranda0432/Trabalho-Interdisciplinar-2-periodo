@@ -10,9 +10,13 @@ const caminhos = [
 ];
 let toastAtual;
 
+export function urlDaPagina(caminho) {
+  return new URL(`../../${caminho}`, import.meta.url).href;
+}
+
 function criarLinkMenu(rotulo, caminho, atalho) {
   const link = document.createElement("a");
-  link.href = new URL(`../${caminho}`, import.meta.url).href;
+  link.href = urlDaPagina(caminho);
   link.textContent = rotulo;
   link.title = `${rotulo} (${atalho})`;
   const atual = new URL(link.href).pathname === window.location.pathname;
@@ -177,7 +181,7 @@ export function iniciarSite() {
     if (evento.altKey && ["1", "2", "3", "4"].includes(evento.key)) {
       evento.preventDefault();
       const destino = caminhos[Number(evento.key) - 1][1];
-      window.location.href = new URL(`../${destino}`, import.meta.url).href;
+      window.location.href = urlDaPagina(destino);
     }
   });
 }
