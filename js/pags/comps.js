@@ -35,15 +35,15 @@ function excluir() {
     acao: () => {
       if (!compControl.restaurarCompeticao(competicaoRemovida)) {
         notificar("Não foi possível desfazer: o ID da competição já está em uso. As inscrições não foram restauradas.", { tipo: "erro" });
-        return;
+      } else {
+        inscricaoControl.restaurar(inscricoesRemovidas);
+        Armazenamento.salvar({
+          competicoes: compControl.vetCompeticoes,
+          inscricoes: inscricaoControl.inscricoes,
+        });
+        listar();
+        notificar("Exclusão desfeita.");
       }
-      inscricaoControl.restaurar(inscricoesRemovidas);
-      Armazenamento.salvar({
-        competicoes: compControl.vetCompeticoes,
-        inscricoes: inscricaoControl.inscricoes,
-      });
-      listar();
-      notificar("Exclusão desfeita.");
     },
   });
 }

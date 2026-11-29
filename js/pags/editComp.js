@@ -27,19 +27,19 @@ async function iniciar() {
         const inscritos = inscricaoControl.contarInscritos(idAtual);
         if (inscritos > dados.maxParticipantes) {
           notificar(`O limite não pode ser menor que os ${inscritos} atletas já inscritos.`, { tipo: "erro" });
-          return;
+        } else {
+          const atualizada = criarCompeticao({ ...dados, id: idAtual });
+          const modalidadeIncompativel = inscricaoControl
+            .atletasDaCompeticao(idAtual, atletaControl)
+            .some((atleta) => atleta.modalidade !== atualizada.modalidade);
+          if (modalidadeIncompativel) {
+            notificar("Não é possível alterar a modalidade: há atletas inscritos em outra modalidade.", { tipo: "erro" });
+          } else {
+            compControl.atualizarCompeticao(idAtual, atualizada);
+            Armazenamento.salvar({ competicoes: compControl.vetCompeticoes });
+            notificarDepoisDaNavegacao("comps.html", "Competição atualizada com sucesso.");
+          }
         }
-        const atualizada = criarCompeticao({ ...dados, id: idAtual });
-        const modalidadeIncompativel = inscricaoControl
-          .atletasDaCompeticao(idAtual, atletaControl)
-          .some((atleta) => atleta.modalidade !== atualizada.modalidade);
-        if (modalidadeIncompativel) {
-          notificar("Não é possível alterar a modalidade: há atletas inscritos em outra modalidade.", { tipo: "erro" });
-          return;
-        }
-        compControl.atualizarCompeticao(idAtual, atualizada);
-        Armazenamento.salvar({ competicoes: compControl.vetCompeticoes });
-        notificarDepoisDaNavegacao("comps.html", "Competição atualizada com sucesso.");
       }
     });
   } else {

@@ -55,14 +55,14 @@ function realizarInscricao(evento) {
     if (resultado.novas === 0) {
       notificar("Não foi possível concluir: confira a modalidade e as vagas disponíveis.", { tipo: "erro" });
       mostrarAtletasDaCompeticao();
-      return;
+    } else {
+      Armazenamento.salvar({ inscricoes: inscricaoControl.inscricoes });
+      let mensagem = `${resultado.novas} atleta(s) inscrito(s) com sucesso.`;
+      if (resultado.duplicadas) mensagem += ` ${resultado.duplicadas} inscrição(ões) duplicada(s) ignorada(s).`;
+      if (resultado.incompativeis) mensagem += ` ${resultado.incompativeis} atleta(s) de modalidade incompatível ignorado(s).`;
+      if (resultado.semVaga) mensagem += ` ${resultado.semVaga} atleta(s) não inscrito(s) por falta de vagas.`;
+      notificarDepoisDaNavegacao("relatorio.html", mensagem);
     }
-    Armazenamento.salvar({ inscricoes: inscricaoControl.inscricoes });
-    let mensagem = `${resultado.novas} atleta(s) inscrito(s) com sucesso.`;
-    if (resultado.duplicadas) mensagem += ` ${resultado.duplicadas} inscrição(ões) duplicada(s) ignorada(s).`;
-    if (resultado.incompativeis) mensagem += ` ${resultado.incompativeis} atleta(s) de modalidade incompatível ignorado(s).`;
-    if (resultado.semVaga) mensagem += ` ${resultado.semVaga} atleta(s) não inscrito(s) por falta de vagas.`;
-    notificarDepoisDaNavegacao("relatorio.html", mensagem);
   }
 }
 

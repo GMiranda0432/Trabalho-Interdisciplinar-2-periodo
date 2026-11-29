@@ -70,15 +70,16 @@ export class View {
 
   preencherSelect(seletor, itens, opcaoNeutra) {
     const select = this.elemento(seletor);
-    if (!select) return;
-    select.replaceChildren();
-    if (opcaoNeutra) {
-      const opcao = document.createElement("option");
-      opcao.value = "";
-      opcao.textContent = opcaoNeutra;
-      select.append(opcao);
+    if (select) {
+      select.replaceChildren();
+      if (opcaoNeutra) {
+        const opcao = document.createElement("option");
+        opcao.value = "";
+        opcao.textContent = opcaoNeutra;
+        select.append(opcao);
+      }
+      itens.forEach((item) => select.append(item));
     }
-    itens.forEach((item) => select.append(item));
   }
 
   preencherSelectDeObjetos(seletor, itens, opcaoNeutra) {
@@ -93,18 +94,19 @@ export class View {
 
   preencherTabela(seletor, itens, criarLinha, colspan, mensagemVazia) {
     const corpo = this.elemento(seletor);
-    if (!corpo) return;
-    if (!itens.length) {
-      const linha = document.createElement("tr");
-      const celula = document.createElement("td");
-      celula.className = "tabela-vazia";
-      celula.colSpan = colspan;
-      celula.textContent = mensagemVazia;
-      linha.append(celula);
-      corpo.replaceChildren(linha);
-      return;
+    if (corpo) {
+      if (itens.length) {
+        corpo.replaceChildren(...itens.map(criarLinha));
+      } else {
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+        celula.className = "tabela-vazia";
+        celula.colSpan = colspan;
+        celula.textContent = mensagemVazia;
+        linha.append(celula);
+        corpo.replaceChildren(linha);
+      }
     }
-    corpo.replaceChildren(...itens.map(criarLinha));
   }
 
   criarLinha(valores) {

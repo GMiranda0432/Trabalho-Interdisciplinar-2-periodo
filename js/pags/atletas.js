@@ -35,15 +35,15 @@ function excluir() {
     acao: () => {
       if (!atletaControl.restaurarAtleta(atletaRemovido)) {
         notificar("Não foi possível desfazer: o ID ou CPF já está em uso. As inscrições não foram restauradas.", { tipo: "erro" });
-        return;
+      } else {
+        inscricaoControl.restaurar(inscricoesRemovidas);
+        Armazenamento.salvar({
+          atletas: atletaControl.vetAtletas,
+          inscricoes: inscricaoControl.inscricoes,
+        });
+        listar();
+        notificar("Exclusão desfeita.");
       }
-      inscricaoControl.restaurar(inscricoesRemovidas);
-      Armazenamento.salvar({
-        atletas: atletaControl.vetAtletas,
-        inscricoes: inscricaoControl.inscricoes,
-      });
-      listar();
-      notificar("Exclusão desfeita.");
     },
   });
 }

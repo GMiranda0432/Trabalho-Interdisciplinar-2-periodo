@@ -18,16 +18,6 @@ No Visual Studio Code:
 2. Inicie um servidor local, por exemplo, com a extensão **Live Server**.
 3. Abra o [`index.html`](./index.html) pelo servidor.
 
-## Executar os testes
-
-Com o Node.js instalado, execute na pasta do projeto:
-
-```bash
-npm test
-```
-
-Os testes usam o módulo nativo `node:test` e não exigem dependências externas.
-
 ## Funcionalidades
 
 - **Visão geral:** apresenta os totais de atletas e competições e atalhos para as telas principais.
@@ -50,7 +40,6 @@ O projeto segue uma organização inspirada no padrão MVC:
 - [`pags/`](./pags/): páginas HTML secundárias.
 - [`css/style.css`](./css/style.css): estilos compartilhados.
 - [`data/dados.json`](./data/dados.json): dados de exemplo carregados na primeira execução.
-- [`tests/`](./tests/): testes automatizados das regras de domínio, validação, persistência e inscrições.
 - [`docs/diagramaCorridas.png`](./docs/diagramaCorridas.png): diagrama de classes do projeto.
 
 Os campos dos models são privados e acessados por getters e setters. `Maratona` e `TrailRunning` herdam os dados comuns de `Competicao` e acrescentam seus próprios dados.

@@ -57,32 +57,33 @@ class CompView extends View {
   alternarCamposTipo() {
     const area = this.elemento("#camposEspecificos");
     const definicao = modalidades.find(({ tipo }) => tipo === this.lerTipo());
-    if (!area) return;
-    area.replaceChildren();
-    if (!definicao) return;
-
-    const titulo = document.createElement("h2");
-    titulo.textContent = `Dados de ${definicao.nome}`;
-    const grade = document.createElement("div");
-    grade.className = "form-grade";
-    definicao.campos.forEach((campo) => {
-      const grupo = document.createElement("div");
-      grupo.className = "campo-grupo";
-      const label = document.createElement("label");
-      const input = document.createElement("input");
-      input.id = `campo-${campo.nome}`;
-      input.dataset.campoEspecifico = campo.nome;
-      input.className = "campo";
-      input.type = campo.tipo ?? "text";
-      input.placeholder = campo.exemplo ?? "";
-      if (campo.min !== undefined) input.min = campo.min;
-      if (campo.step !== undefined) input.step = campo.step;
-      label.htmlFor = input.id;
-      label.textContent = campo.rotulo;
-      grupo.append(label, input);
-      grade.append(grupo);
-    });
-    area.append(titulo, grade);
+    if (area) {
+      area.replaceChildren();
+      if (definicao) {
+        const titulo = document.createElement("h2");
+        titulo.textContent = `Dados de ${definicao.nome}`;
+        const grade = document.createElement("div");
+        grade.className = "form-grade";
+        definicao.campos.forEach((campo) => {
+          const grupo = document.createElement("div");
+          grupo.className = "campo-grupo";
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.id = `campo-${campo.nome}`;
+          input.dataset.campoEspecifico = campo.nome;
+          input.className = "campo";
+          input.type = campo.tipo ?? "text";
+          input.placeholder = campo.exemplo ?? "";
+          if (campo.min !== undefined) input.min = campo.min;
+          if (campo.step !== undefined) input.step = campo.step;
+          label.htmlFor = input.id;
+          label.textContent = campo.rotulo;
+          grupo.append(label, input);
+          grade.append(grupo);
+        });
+        area.append(titulo, grade);
+      }
+    }
   }
 
   preencherCompeticao(comp) {
@@ -95,7 +96,7 @@ class CompView extends View {
     this.definirValor("#compHorario", comp.horarioInicio);
     this.definirValor("#compHorarioFim", comp.horarioFim);
     this.definirValor("#compDistancia", comp.distancia);
-    this.definirValor("#compAltimetria", comp.altimetria);
+    this.definirValor("#compAltimetria", comp.altimetria || "");
     this.definirValor("#compMaxParticipantes", comp.maxParticipantes);
     this.alternarCamposTipo();
     modalidades.find(({ tipo }) => tipo === comp.tipo)?.campos.forEach((campo) => {

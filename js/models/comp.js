@@ -71,7 +71,7 @@ class Competicao {
     return this.#altimetria;
   }
   set altimetria(valor) {
-    this.#altimetria = valor;
+    this.#altimetria = Number(valor);
   }
   get maxParticipantes() {
     return this.#maxParticipantes;
