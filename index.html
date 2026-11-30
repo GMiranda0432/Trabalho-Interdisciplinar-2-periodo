@@ -7,6 +7,7 @@
   e os números (#quantidadeAtletas / #quantidadeCompeticoes) por js/pags/visaoGeral.js.
 -->
 <html lang="pt-br">
+
 <head>
 
     <meta charset="UTF-8">
@@ -14,9 +15,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Visão Geral</title>
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
 
@@ -39,11 +41,7 @@
                     <div class="cartao-dado-cabecalho">
                         <h3>Atletas Cadastrados</h3>
                         <span class="icone-dado" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="9" cy="8" r="3"></circle>
-                                <path d="M3 20v-1a6 6 0 0 1 12 0v1"></path>
-                                <path d="M16 5.2a3 3 0 0 1 0 5.6M18 14a5 5 0 0 1 3 4.6V20"></path>
-                            </svg>
+                            <i class="bi bi-people"></i>
                         </span>
                     </div>
 
@@ -53,9 +51,7 @@
                     <div class="cartao-dado-cabecalho">
                         <h3>Competições Cadastradas</h3>
                         <span class="icone-dado" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v5m-4 3h8m-7-3h6"></path>
-                            </svg>
+                            <i class="bi bi-trophy"></i>
                         </span>
                     </div>
 
@@ -68,34 +64,25 @@
             <section class="grade-acesso">
                 <a class="cartao-acesso" href="pags/cadastroAtleta.html">
                     <span class="icone" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="10" cy="8" r="3"></circle>
-                            <path d="M4 20v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6"></path>
-                        </svg>
+                        <i class="bi bi-person-plus"></i>
                     </span>
                     <span>Cadastrar Atleta</span>
                 </a>
                 <a class="cartao-acesso" href="pags/cadastroComp.html">
                     <span class="icone" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v5m-4 3h8m-7-3h6"></path>
-                        </svg>
+                        <i class="bi bi-flag-fill"></i>
                     </span>
                     <span>Cadastrar Competição</span>
                 </a>
                 <a class="cartao-acesso" href="pags/inscricao.html">
                     <span class="icone" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2M9 4h6v4H9zM8 13h8m-8 4h5"></path>
-                        </svg>
+                        <i class="bi bi-file-earmark-text"></i>
                     </span>
                     <span>Realizar Inscrição</span>
                 </a>
                 <a class="cartao-acesso" href="pags/relatorio.html">
                     <span class="icone" aria-hidden="true">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M4 20h16M6 17v-5m6 5V7m6 10v-8"></path>
-                        </svg>
+                        <i class="bi bi-bar-chart-fill"></i>
                     </span>
                     <span>Consultar Relatórios</span>
                 </a>
@@ -106,4 +93,5 @@
 
     <script type="module" src="js/pags/visaoGeral.js"></script>
 </body>
+
 </html>

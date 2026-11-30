@@ -3,10 +3,10 @@
    desfazer, central de ajuda e atalhos de teclado. Fora das Views, é a única parte que
    manipula o DOM. */
 const caminhos = [
-  ["Visão Geral", "index.html", "Alt+1"],
-  ["Atletas", "pags/atletas.html", "Alt+2"],
-  ["Competições", "pags/comps.html", "Alt+3"],
-  ["Relatórios", "pags/relatorio.html", "Alt+4"],
+  ["Visão Geral", "index.html", "Alt+1", "bi-grid-1x2"],
+  ["Atletas", "pags/atletas.html", "Alt+2", "bi-people"],
+  ["Competições", "pags/comps.html", "Alt+3", "bi-trophy"],
+  ["Relatórios", "pags/relatorio.html", "Alt+4", "bi-bar-chart-line"],
 ];
 let toastAtual;
 
@@ -14,11 +14,16 @@ export function urlDaPagina(caminho) {
   return new URL(`../../${caminho}`, import.meta.url).href;
 }
 
-function criarLinkMenu(rotulo, caminho, atalho) {
+function criarLinkMenu(rotulo, caminho, atalho, iconeClasse) {
   const link = document.createElement("a");
   link.href = urlDaPagina(caminho);
-  link.textContent = rotulo;
   link.title = `${rotulo} (${atalho})`;
+  const icone = document.createElement("i");
+  icone.className = `bi ${iconeClasse}`;
+  icone.setAttribute("aria-hidden", "true");
+  const texto = document.createElement("span");
+  texto.textContent = rotulo;
+  link.append(icone, texto);
   const atual = new URL(link.href).pathname === window.location.pathname;
   if (atual) link.classList.add("ativo");
   return link;
@@ -44,9 +49,9 @@ function criarMenu() {
     nav.setAttribute("aria-label", "Navegação principal");
     const lista = document.createElement("ul");
     lista.className = "menu";
-    caminhos.forEach(([rotulo, caminho, atalho]) => {
+    caminhos.forEach(([rotulo, caminho, atalho, iconeClasse]) => {
       const item = document.createElement("li");
-      item.append(criarLinkMenu(rotulo, caminho, atalho));
+      item.append(criarLinkMenu(rotulo, caminho, atalho, iconeClasse));
       lista.append(item);
     });
     nav.append(lista);
