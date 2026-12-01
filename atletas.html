@@ -59,55 +59,31 @@
                     </li>
                 </ul>
             </nav>
+            <div class="position-md-absolute bottom-0 start-0 end-0 px-3 pb-3">
+                <nav aria-label="Ajuda">
+                    <ul class="menu border-top border-secondary pt-3">
+                        <li>
+                            <a href="ajuda.html">
+                                <i class="bi bi-question-circle text-warning" aria-hidden="true"></i>
+                                <span>Ajuda</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </aside>
 
         <main class="conteudo">
             <header class="cabecalho">
                 <div>
                     <h1>Atletas</h1>
-                    <p class="subtitulo">Gerencie os atletas cadastrados no sistema. Clique no botão ou arraste para baixo para ver a lista de atletas.</p>
+                    <p class="subtitulo">Gerencie os atletas cadastrados no sistema. Clique no botão ou arraste para baixo para cadastrar um novo atleta.</p>
                 </div>
-                <a class="btn btn-primario" href="#secaoListaAtletas">Ver lista</a>
+                <a class="btn btn-atalho btn-cadastro" href="#secaoFormularioAtleta">
+                    <i class="bi bi-person-fill-add" aria-hidden="true"></i>
+                    <span>Novo Atleta</span>
+                </a>
             </header>
-
-            <section class="form-caixa">
-                <h2 id="tituloFormulario">Novo atleta</h2>
-                <form id="formAtleta">
-                    <input type="hidden" id="atletaId">
-
-                    <div class="form-grade">
-                        <div class="campo-grupo">
-                            <label for="atletaNome">Nome</label>
-                            <input class="campo" type="text" id="atletaNome">
-                        </div>
-
-                        <div class="campo-grupo">
-                            <label for="atletaIdade">Idade</label>
-                            <input class="campo" type="number" id="atletaIdade">
-                        </div>
-
-                        <div class="campo-grupo">
-                            <label for="atletaDocumento">Documento</label>
-                            <input class="campo" type="text" id="atletaDocumento">
-                        </div>
-
-                        <div class="campo-grupo">
-                            <label for="atletaNacionalidade">Nacionalidade</label>
-                            <input class="campo" type="text" id="atletaNacionalidade">
-                        </div>
-
-                        <div class="campo-grupo" id="campoAtletaModalidade">
-                            <label for="atletaModalidade">Modalidade</label>
-                            <select class="campo" id="atletaModalidade"></select>
-                        </div>
-                    </div>
-
-                    <div class="form-acoes">
-                        <button class="btn btn-secundario" type="button" id="botaoLimpar">Limpar</button>
-                        <button class="btn btn-primario" type="submit" id="botaoSalvar">Cadastrar</button>
-                    </div>
-                </form>
-            </section>
 
             <h2 class="titulo-secao" id="secaoListaAtletas">Atletas cadastrados</h2>
 
@@ -133,10 +109,60 @@
                     </table>
                 </div>
             </div>
+
+            <section class="secao-formulario-atleta" id="secaoFormularioAtleta">
+                <h2 id="tituloFormulario">Novo atleta</h2>
+                <p class="subtitulo">Preencha com os dados do atleta.</p>
+
+                <div class="form-caixa">
+                    <form id="formAtleta">
+                        <input type="hidden" id="atletaId">
+
+                        <div class="form-grade">
+                            <div class="campo-grupo campo-grupo-completo">
+                                <label for="atletaNome">Nome Completo</label>
+                                <input class="campo" type="text" id="atletaNome" placeholder="Informe o nome completo">
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="atletaIdade">Idade</label>
+                                <input class="campo" type="number" id="atletaIdade" placeholder="32">
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="atletaDocumento">Documento (CPF)</label>
+                                <input class="campo" type="text" id="atletaDocumento" placeholder="00000000000">
+                            </div>
+
+                            <div class="campo-grupo" id="campoAtletaModalidade">
+                                <label for="atletaModalidade">Modalidade</label>
+                                <select class="campo" id="atletaModalidade"></select>
+                            </div>
+
+                            <div class="campo-grupo">
+                                <label for="atletaNacionalidade">Nacionalidade</label>
+                                <input class="campo" type="text" id="atletaNacionalidade" placeholder="Informe a nacionalidade">
+                            </div>
+                        </div>
+
+                        <div class="form-acoes">
+                            <p class="aviso-campos">Todos os campos são obrigatórios</p>
+                            <div class="botoes-atleta">
+                                <button class="btn btn-secundario" type="button" id="botaoLimpar">
+                                    <span class="texto-cadastro">Limpar</span>
+                                    <span class="texto-edicao">Voltar ao cadastro</span>
+                                </button>
+                                <button class="btn btn-primario" type="submit" id="botaoSalvar">Cadastrar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
         </main>
     </div>
 
     <script type="module" src="js/atletas.js"></script>
+    <script src="js/atalho.js"></script>
 </body>
 
 </html>

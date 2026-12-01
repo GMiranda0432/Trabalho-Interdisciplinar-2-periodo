@@ -102,8 +102,17 @@ class Visao {
     /* Cria um botão que executa a ação informada passando o id do registro. */
     criarBotao(rotulo, id, acao) {
         const botao = document.createElement("button");
+        const icone = document.createElement("i");
         botao.type = "button";
-        botao.textContent = rotulo;
+        botao.setAttribute("aria-label", rotulo);
+        botao.title = rotulo;
+        if (rotulo === "Editar") {
+            icone.className = "bi bi-pencil";
+        } else {
+            icone.className = "bi bi-trash";
+        }
+        icone.setAttribute("aria-hidden", "true");
+        botao.appendChild(icone);
         botao.addEventListener("click", function () {
             acao(id);
         });

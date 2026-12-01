@@ -60,6 +60,18 @@
                     </li>
                 </ul>
             </nav>
+            <div class="position-md-absolute bottom-0 start-0 end-0 px-3 pb-3">
+                <nav aria-label="Ajuda">
+                    <ul class="menu border-top border-secondary pt-3">
+                        <li>
+                            <a href="ajuda.html">
+                                <i class="bi bi-question-circle text-warning" aria-hidden="true"></i>
+                                <span>Ajuda</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </aside>
 
         <main class="conteudo">
@@ -85,31 +97,31 @@
                     <select class="campo" id="relCompeticao"></select>
                 </div>
 
-                <div class="destaque destaque--espacado">
-                    <article class="cartao-dado">
+                <div class="destaque destaque--espacado cartao-dado">
+                    <div>
                         <span class="rotulo">Modalidade</span>
                         <p class="valor" id="relModalidade">-</p>
-                    </article>
-                    <article class="cartao-dado">
+                    </div>
+                    <div>
                         <span class="rotulo">Atletas Inscritos</span>
                         <p class="valor" id="relInscritos">0</p>
-                    </article>
-                    <article class="cartao-dado">
+                    </div>
+                    <div>
                         <span class="rotulo">Data</span>
                         <p class="valor" id="relData">-</p>
-                    </article>
-                    <article class="cartao-dado">
+                    </div>
+                    <div>
                         <span class="rotulo">Distância</span>
                         <p class="valor" id="relDistancia">-</p>
-                    </article>
-                    <article class="cartao-dado">
+                    </div>
+                    <div>
                         <span class="rotulo">Local</span>
                         <p class="valor" id="relLocal">-</p>
-                    </article>
-                    <article class="cartao-dado">
+                    </div>
+                    <div>
                         <span class="rotulo">Limite de participantes</span>
                         <p class="valor" id="relLimite">-</p>
-                    </article>
+                    </div>
                 </div>
 
                 <h2 class="titulo-secao">Participantes</h2>
@@ -195,6 +207,7 @@
     </div>
 
     <script type="module" src="js/relatorio.js"></script>
+    <script src="js/atalho.js"></script>
 </body>
 
 </html>

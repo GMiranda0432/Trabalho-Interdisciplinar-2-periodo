@@ -60,19 +60,61 @@
                     </li>
                 </ul>
             </nav>
+            <div class="position-md-absolute bottom-0 start-0 end-0 px-3 pb-3">
+                <nav aria-label="Ajuda">
+                    <ul class="menu border-top border-secondary pt-3">
+                        <li>
+                            <a href="ajuda.html">
+                                <i class="bi bi-question-circle text-warning" aria-hidden="true"></i>
+                                <span>Ajuda</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </aside>
 
         <main class="conteudo">
             <header class="cabecalho">
                 <div>
                     <h1>Competições</h1>
-                    <p class="subtitulo">Gerencie as competições cadastradas no sistema. Clique no botão ou arraste para baixo para ver a lista de competições.</p>
+                    <p class="subtitulo">Gerencie as competições cadastradas no sistema. Clique no botão ou arraste para baixo para cadastrar uma nova competição.</p>
                 </div>
-                <a class="btn btn-primario" href="#secaoListaAtletas">Ver lista</a>
+                <a class="btn btn-atalho btn-cadastro" href="#secaoFormularioCompeticao">
+                    <i class="bi bi-trophy" aria-hidden="true"></i>
+                    <span>Nova competição</span>
+                </a>
             </header>
 
-            <section class="form-caixa">
+            <h2 class="titulo-secao" id="secaoListaCompeticoes">Competições cadastradas</h2>
+
+            <div class="barra">
+                <select class="campo filtro" id="filtroModalidade"></select>
+            </div>
+
+            <div class="tabela-caixa">
+                <div class="tabela-rolagem">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Local</th>
+                                <th>Data</th>
+                                <th>Distância (km)</th>
+                                <th>Máx. participantes</th>
+                                <th>Modalidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaCompeticoes"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <section class="form-caixa" id="secaoFormularioCompeticao">
                 <h2 id="tituloFormulario">Nova competição</h2>
+                <p class="subtitulo">Preencha com os dados da competição.</p>
                 <form id="formCompeticao">
                     <input type="hidden" id="compId">
 
@@ -82,7 +124,7 @@
                             <select class="campo" id="compTipo"></select>
                         </div>
 
-                        <div class="campo-grupo">
+                        <div class="campo-grupo campo-grupo-nome">
                             <label for="compNome">Nome</label>
                             <input class="campo" type="text" id="compNome">
                         </div>
@@ -139,41 +181,19 @@
                     </div>
 
                     <div class="form-acoes">
-                        <button class="btn btn-secundario" type="button" id="botaoLimpar">Limpar</button>
-                        <button class="btn btn-primario" type="submit" id="botaoSalvar">Cadastrar</button>
+                        <p class="aviso-campos">Todos os campos são obrigatórios</p>
+                        <div class="botoes-competicao">
+                            <button class="btn btn-secundario" type="button" id="botaoLimpar">Limpar</button>
+                            <button class="btn btn-primario" type="submit" id="botaoSalvar">Cadastrar</button>
+                        </div>
                     </div>
                 </form>
             </section>
-
-            <h2 class="titulo-secao" id="secaoListaCompeticoes">Competições cadastradas</h2>
-
-            <div class="barra">
-                <select class="campo filtro" id="filtroModalidade"></select>
-            </div>
-
-            <div class="tabela-caixa">
-                <div class="tabela-rolagem">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Nome</th>
-                                <th>Local</th>
-                                <th>Data</th>
-                                <th>Distância (km)</th>
-                                <th>Máx. participantes</th>
-                                <th>Modalidade</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="listaCompeticoes"></tbody>
-                    </table>
-                </div>
-            </div>
         </main>
     </div>
 
     <script type="module" src="js/competicoes.js"></script>
+    <script src="js/atalho.js"></script>
 </body>
 
 </html>

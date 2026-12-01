@@ -187,6 +187,7 @@ function editarCompeticao(id) {
         visao.escrever("#tituloFormulario", "Editar competição");
         visao.escrever("#botaoSalvar", "Salvar alterações");
         ajustarCamposEspecificos();
+        visao.elemento("#secaoFormularioCompeticao").scrollIntoView();
     }
 }
 

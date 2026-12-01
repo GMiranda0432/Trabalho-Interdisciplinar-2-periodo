@@ -59,13 +59,26 @@
                     </li>
                 </ul>
             </nav>
+            <div class="position-md-absolute bottom-0 start-0 end-0 px-3 pb-3">
+                <nav aria-label="Ajuda">
+                    <ul class="menu border-top border-secondary pt-3">
+                        <li>
+                            <a href="ajuda.html">
+                                <i class="bi bi-question-circle text-warning" aria-hidden="true"></i>
+                                <span>Ajuda</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </aside>
 
         <main class="conteudo">
             <header class="cabecalho">
                 <div>
                     <h1>Inscrições</h1>
-                    <p class="subtitulo">Inscreva atletas nas competições cadastradas. Clique no botão ou arraste para baixo para ver a lista de inscrições.</p>
+                    <p class="subtitulo">Inscreva atletas nas competições cadastradas. Clique no botão ou arraste para
+                        baixo para ver a lista de inscrições.</p>
                 </div>
                 <a class="btn btn-primario" href="#secaoListaInscricoes">Ver lista</a>
             </header>
@@ -75,17 +88,18 @@
                 <form id="formInscricao">
                     <div class="form-grade">
                         <div class="campo-grupo">
-                            <label for="atletaInscricao">Atleta</label>
-                            <select class="campo" id="atletaInscricao" required></select>
+                            <label for="competicaoInscricao">Competição</label>
+                            <select class="campo" id="competicaoInscricao" required></select>
                         </div>
 
                         <div class="campo-grupo">
-                            <label for="competicaoInscricao">Competição</label>
-                            <select class="campo" id="competicaoInscricao" required></select>
+                            <label for="atletaInscricao">Atleta</label>
+                            <select class="campo" id="atletaInscricao" required></select>
                         </div>
                     </div>
 
                     <div class="form-acoes">
+                        <p class="info-tabela aviso-campos">Ambos os campos são obrigatórios.</p>
                         <button class="btn btn-primario" type="submit">Inscrever</button>
                     </div>
                 </form>
@@ -112,6 +126,7 @@
     </div>
 
     <script type="module" src="js/inscricao.js"></script>
+    <script src="js/atalho.js"></script>
 </body>
 
 </html>

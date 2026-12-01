@@ -60,6 +60,18 @@
                     </li>
                 </ul>
             </nav>
+            <div class="position-md-absolute bottom-0 start-0 end-0 px-3 pb-3">
+                <nav aria-label="Ajuda">
+                    <ul class="menu border-top border-secondary pt-3">
+                        <li>
+                            <a href="ajuda.html">
+                                <i class="bi bi-question-circle text-warning" aria-hidden="true"></i>
+                                <span>Ajuda</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </aside>
 
         <main class="conteudo">
@@ -94,35 +106,36 @@
             <h2 class="titulo-secao">Acesso Rápido</h2>
 
             <section class="grade-acesso">
-                <a class="cartao-acesso" href="atletas.html">
+                <a class="cartao-acesso" href="atletas.html#secaoFormularioAtleta">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-person-plus"></i>
                     </span>
-                    <span>Atletas</span>
+                    <span>Cadastrar Atleta</span>
                 </a>
-                <a class="cartao-acesso" href="competicoes.html">
+                <a class="cartao-acesso" href="competicoes.html#secaoFormularioCompeticao">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-flag-fill"></i>
                     </span>
-                    <span>Competições</span>
+                    <span>Cadastrar Competições</span>
                 </a>
                 <a class="cartao-acesso" href="inscricao.html">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-file-earmark-text"></i>
                     </span>
-                    <span>Inscrições</span>
+                    <span>Realizar Inscrições</span>
                 </a>
                 <a class="cartao-acesso" href="relatorio.html">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-bar-chart-fill"></i>
                     </span>
-                    <span>Relatórios</span>
+                    <span>Consultar Relatórios</span>
                 </a>
             </section>
         </main>
     </div>
 
     <script type="module" src="js/geral.js"></script>
+    <script src="js/atalho.js"></script>
 </body>
 
 </html>

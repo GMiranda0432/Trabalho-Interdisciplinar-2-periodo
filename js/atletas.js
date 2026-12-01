@@ -27,6 +27,11 @@ function preencherSelects() {
     visao.preencherSelect("#filtroModalidade", opcoes, "Todas");
 }
 
+function mascararDocumento(documento) {
+    const ultimosDigitos = documento.substring(documento.length - 2);
+    return "*********" + ultimosDigitos;
+}
+
 function desenharLista(atletas, mensagemVazia) {
     visao.limparTabela("#listaAtletas");
     if (atletas.length === 0) {
@@ -38,7 +43,7 @@ function desenharLista(atletas, mensagemVazia) {
         visao.adicionarBotaoAoGrupo(acoes, "Editar", atleta.id, editarAtleta);
         visao.adicionarBotaoAoGrupo(acoes, "Excluir", atleta.id, excluirAtleta);
         visao.adicionarLinha("#listaAtletas", [atleta.id, atleta.nome, atleta.idade,
-            atleta.documento, atleta.nacionalidade, atleta.modalidade, acoes]);
+            mascararDocumento(atleta.documento), atleta.nacionalidade, atleta.modalidade, acoes]);
     }
 }
 
@@ -137,6 +142,7 @@ function editarAtleta(id) {
         visao.escrever("#tituloFormulario", "Editar atleta");
         visao.escrever("#botaoSalvar", "Salvar alterações");
         modalidadeOriginal = atleta.modalidade;
+        visao.elemento("#secaoFormularioAtleta").scrollIntoView();
     }
 }
 
