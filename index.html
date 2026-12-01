@@ -1,31 +1,66 @@
 <!DOCTYPE html>
-
 <!--
-  index.html — Visão Geral (tela inicial).
+  index.html — Página "Geral" (tela inicial).
   Mostra os totais de atletas e competições e atalhos para as demais telas.
-  O <aside id="sidebarMount"> é preenchido pelo menu montado em js/nucleo/site.js,
-  e os números (#quantidadeAtletas / #quantidadeCompeticoes) por js/pags/visaoGeral.js.
+  Os números (#quantidadeAtletas / #quantidadeCompeticoes) são preenchidos
+  por js/geral.js a partir dos controllers existentes. Execute com um servidor
+  local (ex.: Live Server), pois são usados módulos ES.
 -->
 <html lang="pt-br">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Visão Geral</title>
+    <title>Geral</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 
 <body>
-
-
     <div class="app">
 
-        <aside id="sidebarMount" class="sidebar"></aside>
-
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-text">Pangeia</div>
+                <span class="barra-amarela" aria-hidden="true"></span>
+                <p class="subtitulo">Gestão inteligente de corridas e atletas.</p>
+            </div>
+            <nav aria-label="Navegação principal">
+                <ul class="menu">
+                    <li>
+                        <a class="ativo" href="index.html">
+                            <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                            <span>Visão Geral</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="atletas.html">
+                            <i class="bi bi-people" aria-hidden="true"></i>
+                            <span>Atletas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="competicoes.html">
+                            <i class="bi bi-trophy" aria-hidden="true"></i>
+                            <span>Competições</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="inscricao.html">
+                            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                            <span>Inscrições</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="relatorio.html">
+                            <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                            <span>Relatórios</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
 
         <main class="conteudo">
             <header class="cabecalho">
@@ -35,7 +70,6 @@
                 </div>
             </header>
 
-
             <section class="grade-dados">
                 <article class="cartao-dado">
                     <div class="cartao-dado-cabecalho">
@@ -44,7 +78,6 @@
                             <i class="bi bi-people"></i>
                         </span>
                     </div>
-
                     <p class="valor" id="quantidadeAtletas">0</p>
                 </article>
                 <article class="cartao-dado">
@@ -54,7 +87,6 @@
                             <i class="bi bi-trophy"></i>
                         </span>
                     </div>
-
                     <p class="valor" id="quantidadeCompeticoes">0</p>
                 </article>
             </section>
@@ -62,36 +94,35 @@
             <h2 class="titulo-secao">Acesso Rápido</h2>
 
             <section class="grade-acesso">
-                <a class="cartao-acesso" href="pags/cadastroAtleta.html">
+                <a class="cartao-acesso" href="atletas.html">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-person-plus"></i>
                     </span>
-                    <span>Cadastrar Atleta</span>
+                    <span>Atletas</span>
                 </a>
-                <a class="cartao-acesso" href="pags/cadastroComp.html">
+                <a class="cartao-acesso" href="competicoes.html">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-flag-fill"></i>
                     </span>
-                    <span>Cadastrar Competição</span>
+                    <span>Competições</span>
                 </a>
-                <a class="cartao-acesso" href="pags/inscricao.html">
+                <a class="cartao-acesso" href="inscricao.html">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-file-earmark-text"></i>
                     </span>
-                    <span>Realizar Inscrição</span>
+                    <span>Inscrições</span>
                 </a>
-                <a class="cartao-acesso" href="pags/relatorio.html">
+                <a class="cartao-acesso" href="relatorio.html">
                     <span class="icone" aria-hidden="true">
                         <i class="bi bi-bar-chart-fill"></i>
                     </span>
-                    <span>Consultar Relatórios</span>
+                    <span>Relatórios</span>
                 </a>
             </section>
         </main>
     </div>
 
-
-    <script type="module" src="js/pags/visaoGeral.js"></script>
+    <script type="module" src="js/geral.js"></script>
 </body>
 
 </html>

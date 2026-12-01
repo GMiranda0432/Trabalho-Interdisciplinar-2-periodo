@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!--
+  competicoes.html — Página "Competições".
+  Formulário (#formCompeticao) e tabela (#listaCompeticoes) ligados por
+  js/competicoes.js. Os campos específicos de cada modalidade
+  (#campoPontosHidratacao / #campoGrauDificuldade) são exibidos pelo script
+  conforme o tipo escolhido.
+-->
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competições</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-text">Pangeia</div>
+                <span class="barra-amarela" aria-hidden="true"></span>
+                <p class="subtitulo">Gestão inteligente de corridas e atletas.</p>
+            </div>
+            <nav aria-label="Navegação principal">
+                <ul class="menu">
+                    <li>
+                        <a href="index.html">
+                            <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                            <span>Geral</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="atletas.html">
+                            <i class="bi bi-people" aria-hidden="true"></i>
+                            <span>Atletas</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="ativo" href="competicoes.html">
+                            <i class="bi bi-trophy" aria-hidden="true"></i>
+                            <span>Competições</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="inscricao.html">
+                            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+                            <span>Inscrições</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="relatorio.html">
+                            <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                            <span>Relatórios</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="conteudo">
+            <header class="cabecalho">
+                <div>
+                    <h1>Competições</h1>
+                    <p class="subtitulo">Gerencie as competições cadastradas no sistema. Clique no botão ou arraste para baixo para ver a lista de competições.</p>
+                </div>
+                <a class="btn btn-primario" href="#secaoListaAtletas">Ver lista</a>
+            </header>
+
+            <section class="form-caixa">
+                <h2 id="tituloFormulario">Nova competição</h2>
+                <form id="formCompeticao">
+                    <input type="hidden" id="compId">
+
+                    <div class="form-grade">
+                        <div class="campo-grupo" id="campoCompTipo">
+                            <label for="compTipo">Modalidade</label>
+                            <select class="campo" id="compTipo"></select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compNome">Nome</label>
+                            <input class="campo" type="text" id="compNome">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compLocal">Local</label>
+                            <input class="campo" type="text" id="compLocal">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compData">Data</label>
+                            <input class="campo" type="date" id="compData">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compHorarioInicio">Horário de início</label>
+                            <input class="campo" type="time" id="compHorarioInicio">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compHorarioFim">Horário de fim</label>
+                            <input class="campo" type="time" id="compHorarioFim">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compDistancia">Distância (km)</label>
+                            <input class="campo" type="number" id="compDistancia">
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="compMaxParticipantes">Máximo de participantes</label>
+                            <input class="campo" type="number" id="compMaxParticipantes">
+                        </div>
+
+                        <div class="campo-grupo escondido" id="campoPontosHidratacao">
+                            <label for="compPontosHidratacao">Pontos de hidratação</label>
+                            <input class="campo" type="number" id="compPontosHidratacao">
+                        </div>
+
+                        <div class="campo-grupo escondido" id="campoObjetivos">
+                            <label for="compObjetivos">Objetivos</label>
+                            <input class="campo" type="text" id="compObjetivos">
+                        </div>
+
+                        <div class="campo-grupo escondido" id="campoGrauDificuldade">
+                            <label for="compGrauDificuldade">Grau de dificuldade</label>
+                            <input class="campo" type="text" id="compGrauDificuldade">
+                        </div>
+
+                        <div class="campo-grupo escondido" id="campoQuantidadeCheckpoints">
+                            <label for="compQuantidadeCheckpoints">Quantidade de checkpoints</label>
+                            <input class="campo" type="number" id="compQuantidadeCheckpoints">
+                        </div>
+                    </div>
+
+                    <div class="form-acoes">
+                        <button class="btn btn-secundario" type="button" id="botaoLimpar">Limpar</button>
+                        <button class="btn btn-primario" type="submit" id="botaoSalvar">Cadastrar</button>
+                    </div>
+                </form>
+            </section>
+
+            <h2 class="titulo-secao" id="secaoListaCompeticoes">Competições cadastradas</h2>
+
+            <div class="barra">
+                <select class="campo filtro" id="filtroModalidade"></select>
+            </div>
+
+            <div class="tabela-caixa">
+                <div class="tabela-rolagem">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Local</th>
+                                <th>Data</th>
+                                <th>Distância (km)</th>
+                                <th>Máx. participantes</th>
+                                <th>Modalidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaCompeticoes"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/competicoes.js"></script>
+</body>
+
+</html>

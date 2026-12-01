@@ -97,3 +97,10 @@ Como organizador, quero visualizar um relatório geral das competições para ac
 * Mostrar a modalidade e a quantidade de inscritos de cada evento.
 * Permitir comparar a quantidade de participantes entre as competições.
 * Informar quando não houver competições cadastradas.
+
+Remover Inscrição de Atleta em Competição
+Como organizador, quero remover uma inscrição pelo relatório do atleta ou da competição para corrigir e gerenciar os participantes dos eventos.
+* Permitir remover uma inscrição na consulta por atleta ou por competição.
+* Solicitar confirmação antes de remover a inscrição.
+* Remover somente o vínculo entre o atleta e a competição, mantendo os dois cadastros.
+* Atualizar os relatórios e salvar a alteração após a remoção.

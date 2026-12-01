@@ -1,9 +1,11 @@
+/*
+ * Tema visual do sistema, alinhado ao layout do Figma.
+ * A base de estilos vem do Bootstrap 5 (carregado antes deste arquivo) e os
+ * ícones do Bootstrap Icons; aqui ficam as cores, medidas e componentes
+ * próprios do site (cabeçalho, menu lateral, cartões, tabelas e formulários).
+ */
 
-
-
-/* Variáveis globais*/
 :root {
-
     --amarelo: #f2b438;
     --preto: #000000;
     --verde-escuro: #16382c;
@@ -25,7 +27,6 @@
     --fundo: #f5f7f6;
     --branco: #ffffff;
 
-
     --sidebar: 260px;
     --raio: 8px;
     --altura-campo: 54px;
@@ -33,15 +34,42 @@
     --sombra: 0 2px 10px rgba(22, 56, 44, .10);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+/* Zera margens e paddings padrão (inclusive os do Reboot do Bootstrap). */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
     margin: 0;
     padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
 }
 
 html,
 body {
     height: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -66,29 +94,20 @@ button {
     font-family: inherit;
 }
 
-button,
-a,
-input,
-select {
-    -webkit-tap-highlight-color: transparent;
-}
-
 :focus-visible {
     outline: 3px solid var(--amarelo);
     outline-offset: 3px;
 }
 
 /* --------------------------------------------------------------------------
-   Layout principal
+   Layout principal (menu lateral + conteúdo)
    -------------------------------------------------------------------------- */
 
-/* Container que coloca a barra lateral (menu) ao lado do conteúdo. */
 .app {
     display: flex;
     min-height: 100vh;
 }
 
-/* Área de conteúdo à direita do menu (deslocada pela largura da barra lateral). */
 .conteudo {
     flex: 1;
     min-width: 0;
@@ -96,8 +115,7 @@ select {
     padding: 39px 48px 56px;
 }
 
-
-/* Barra lateral (menu) fixa à esquerda; o conteúdo interno é montado por js/nucleo/site.js. */
+/* Barra lateral fixa à esquerda com o menu de navegação. */
 .sidebar {
     position: fixed;
     top: 0;
@@ -135,12 +153,12 @@ select {
 }
 
 .sidebar .barra-amarela {
-  display: block;
-  width: 60px;
-  height: 6px;
-  margin: 5px 0;
-  background-color: var(--amarelo);
-  border-radius: 999px;
+    display: block;
+    width: 60px;
+    height: 6px;
+    margin: 5px 0;
+    background-color: var(--amarelo);
+    border-radius: 999px;
 }
 
 .menu li {
@@ -176,14 +194,7 @@ select {
     font-weight: 600;
 }
 
-.btn-ajuda {
-    width: 100%;
-    margin-top: 28px;
-    border-color: rgba(255, 255, 255, .45);
-}
-
-
-/* Cabeçalho de cada página: título, subtítulo e botões de ação. */
+/* Cabeçalho de cada página: título e subtítulo. */
 .cabecalho {
     display: flex;
     align-items: flex-start;
@@ -205,19 +216,10 @@ select {
     margin-top: 10px;
 }
 
-.cabecalho-acoes {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-shrink: 0;
-}
-
-
 /* --------------------------------------------------------------------------
    Botões
    -------------------------------------------------------------------------- */
 
-/* Base compartilhada por todos os botões. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -241,6 +243,7 @@ select {
 
 .btn-primario:hover {
     background: var(--verde-hover);
+    color: var(--branco);
 }
 
 .btn-perigo {
@@ -277,49 +280,13 @@ select {
     line-height: 1;
 }
 
-
-/* Ações em linha exibidas nas tabelas (Editar / Excluir). */
-.acao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: none;
-    padding: 0;
-    border-radius: 8px;
-    font-size: 22px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background .15s ease, color .15s ease;
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
 }
-
-.acao-editar {
-    background: #fff3d4;
-    color: #9a6500;
-}
-
-.acao-editar:hover {
-    background: #ffebc2;
-}
-
-.acao-excluir {
-    background: #fde8e8;
-    color: var(--vermelho);
-}
-
-.acao-excluir:hover {
-    background: #f9d6d6;
-}
-
-.acao:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-}
-
 
 /* --------------------------------------------------------------------------
-   Visão Geral: cartões de totais e atalhos
+   Página Geral: cartões de totais e atalhos
    -------------------------------------------------------------------------- */
 
 .grade-dados {
@@ -376,9 +343,8 @@ select {
     line-height: 1;
 }
 
-/* Título de seção e cartões de acesso rápido da tela inicial. */
 .titulo-secao {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 700;
     color: var(--titulo);
     margin: 56px 0 24px;
@@ -433,8 +399,10 @@ select {
     color: var(--titulo);
 }
 
+/* --------------------------------------------------------------------------
+   Barra de busca/filtro das listagens
+   -------------------------------------------------------------------------- */
 
-/* Barra de busca e filtro das listagens (atletas e competições). */
 .barra {
     display: flex;
     align-items: center;
@@ -452,8 +420,10 @@ select {
     flex-shrink: 0;
 }
 
+/* --------------------------------------------------------------------------
+   Campos de formulário (visual único para input e select)
+   -------------------------------------------------------------------------- */
 
-/* Campos de formulário (input, select) — base visual única. */
 .campo {
     width: 100%;
     height: var(--altura-campo);
@@ -489,7 +459,6 @@ select.campo {
     padding-right: 44px;
     cursor: pointer;
 }
-
 
 /* --------------------------------------------------------------------------
    Tabelas
@@ -535,22 +504,13 @@ tbody tr:hover td {
     background: #fafbfa;
 }
 
-.col-acoes {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-
-.col-check {
-    width: 56px;
-    padding: 0 0 0 24px;
-}
-
-.col-check input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
+/* Linha de aviso exibida quando a tabela não possui registros. */
+tbody td.aviso {
+    height: auto;
+    padding: 24px;
+    text-align: center;
+    color: var(--cinza-label);
+    white-space: normal;
 }
 
 .info-tabela {
@@ -559,13 +519,41 @@ tbody tr:hover td {
     margin-top: 16px;
 }
 
-.tabela-vazia {
-    padding: 32px 24px;
-    text-align: center;
-    font-size: 16px;
-    color: var(--cinza-label);
+/* Botões de ação (Editar / Excluir) criados dinamicamente dentro da tabela. */
+tbody td > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
+tbody td > div button {
+    height: 36px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--raio);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+tbody td > div button:first-child {
+    background: #fff3d4;
+    color: #9a6500;
+}
+
+tbody td > div button:first-child:hover {
+    background: #ffebc2;
+}
+
+tbody td > div button:last-child {
+    background: #fde8e8;
+    color: var(--vermelho);
+}
+
+tbody td > div button:last-child:hover {
+    background: #f9d6d6;
+}
 
 /* --------------------------------------------------------------------------
    Formulários (cadastro e edição)
@@ -576,6 +564,7 @@ tbody tr:hover td {
     border: 1px solid var(--cinza-borda);
     border-radius: var(--raio);
     padding: 32px;
+    margin-bottom: 40px;
 }
 
 .form-caixa h2 {
@@ -597,280 +586,47 @@ tbody tr:hover td {
     gap: 8px;
 }
 
-.oculto {
-    display: none !important;
-}
-
-.largura-total {
-    grid-column: 1 / -1;
-}
-
-.uma-coluna {
-    grid-template-columns: 1fr;
-}
-
-.campos-tipo {
-    margin-top: 30px;
-}
-
-.campo-grupo label,
-.rotulo {
+.campo-grupo label {
     font-size: 16px;
     font-weight: 600;
     color: var(--titulo);
 }
 
-.campo-grupo label .obrig,
-.rotulo .obrig {
-    color: var(--vermelho);
-}
-
-.campo-medida {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.campo-medida .campo {
-    flex: 1;
-    min-width: 0;
-}
-
-.campo-medida .unidade {
-    font-size: 16px;
-    color: var(--texto);
-    flex-shrink: 0;
-}
-
-.horarios {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.nota-obrig {
-    font-size: 16px;
-    color: var(--cinza-label);
-    margin-top: 26px;
-}
-
-.nota-obrig .obrig {
-    color: var(--vermelho);
-}
-
 .form-acoes {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 16px;
     margin-top: 34px;
 }
 
-
-/* Seção de atletas da tela de Inscrição (fica esmaecida/bloqueada até escolher a competição). */
-.secao-atletas {
-    margin-top: 30px;
-}
-
-.secao-atletas.desativada {
-    opacity: .55;
-}
-
-.secao-atletas.desativada .tabela-caixa {
-    pointer-events: none;
-}
-
-
-.btn:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-
-/* --------------------------------------------------------------------------
-   Modal de confirmação de exclusão
-   -------------------------------------------------------------------------- */
-
-.modal-fundo {
-    position: fixed;
-    inset: 0;
-    background: rgba(22, 56, 44, .45);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 100;
-}
-
-.modal-fundo.aberto {
-    display: flex;
-}
-
-.modal {
-    width: 600px;
-    max-width: 100%;
-    background: var(--branco);
-    border-radius: 12px;
-    padding: 32px 32px 36px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, .25);
-}
-
-.modal h2 {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--titulo);
-}
-
-.modal .mensagem {
-    font-size: 20px;
-    color: var(--texto);
-    margin-top: 24px;
-}
-
-.modal .aviso {
-    font-size: 18px;
-    color: var(--vermelho);
+.mensagem-inscricao {
     margin-top: 16px;
-}
-
-.modal .modal-acoes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 32px;
-}
-
-.modal .modal-acoes .btn {
-    font-size: 24px;
-}
-
-.modal .cancelar {
-    background: var(--branco);
-    color: var(--titulo);
-    border-color: var(--cinza-input);
-}
-
-.modal .cancelar:hover {
-    background: #f1f1f1;
-}
-
-/* --------------------------------------------------------------------------
-   Notificações (toasts) — canto inferior direito, com botão "Desfazer"
-   -------------------------------------------------------------------------- */
-
-.notificacoes {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 200;
-    display: grid;
-    gap: 12px;
-    width: min(420px, calc(100vw - 32px));
-}
-
-.notificacao {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 16px 20px;
-    border-left: 5px solid var(--verde);
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
     border-radius: var(--raio);
-    background: var(--branco);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
-    animation: entrar-notificacao .18s ease-out;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-.notificacao p {
-    margin: 0;
-}
-
-.notificacao-erro {
+.mensagem-inscricao.erro {
+    color: var(--vermelho);
+    border-color: rgba(180, 35, 24, .35);
     border-left-color: var(--vermelho);
+    background-color: rgba(180, 35, 24, .07);
 }
 
-.notificacao-aviso {
-    border-left-color: var(--amarelo);
+.mensagem-inscricao.sucesso {
+    color: var(--verde);
+    border-color: rgba(35, 122, 87, .3);
+    border-left-color: var(--verde);
+    background-color: rgba(35, 122, 87, .07);
 }
 
-.notificacao-acao {
-    flex-shrink: 0;
-    padding: 8px 10px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--verde-fundo);
-    color: var(--verde-escuro);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.notificacao-acao:hover {
-    background: var(--verde-claro);
-}
-
-/* --------------------------------------------------------------------------
-   Central de ajuda (elemento <dialog> nativo)
-   -------------------------------------------------------------------------- */
-
-.modal-ajuda {
-    width: min(620px, calc(100vw - 32px));
-    max-height: min(80vh, 620px);
-    margin: auto;
-    padding: 28px;
-    overflow-y: auto;
-    border: 0;
-    border-radius: 12px;
-    color: var(--texto);
-    box-shadow: 0 18px 48px rgba(0, 0, 0, .25);
-}
-
-.modal-ajuda::backdrop {
-    background: rgba(22, 56, 44, .55);
-}
-
-.modal-ajuda header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 20px;
-}
-
-.modal-ajuda h2 {
-    color: var(--titulo);
-    font-size: 26px;
-}
-
-.modal-ajuda h3 {
-    margin: 24px 0 12px;
-    color: var(--titulo);
-}
-
-.modal-ajuda li {
-    margin: 10px 0;
-}
-
-.modal-ajuda kbd {
-    padding: 3px 7px;
-    border: 1px solid var(--cinza-borda);
-    border-radius: 4px;
-    background: var(--fundo);
-    font: inherit;
-    font-size: 14px;
-}
-
-/* Animação de entrada das notificações. */
-@keyframes entrar-notificacao {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.mensagem-inscricao:empty {
+    display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -905,7 +661,6 @@ tbody tr:hover td {
     color: var(--branco);
 }
 
-/* Cartões de destaque dos relatórios. */
 .destaque {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -946,12 +701,15 @@ tbody tr:hover td {
     border-color: var(--verde-borda);
 }
 
+/* Classe usada pela view para ocultar/mostrar painéis e campos. */
+.escondido {
+    display: none !important;
+}
 
 /* --------------------------------------------------------------------------
    Responsividade
    -------------------------------------------------------------------------- */
 
-/* Telas médias: reduz paddings e empilha grades de 3 colunas e formulários. */
 @media (max-width: 1100px) {
     .conteudo {
         padding: 32px 24px 48px;
@@ -979,7 +737,6 @@ tbody tr:hover td {
     }
 }
 
-/* Telas pequenas: a barra lateral deixa de ser fixa e vai para o topo. */
 @media (max-width: 760px) {
     .app {
         flex-direction: column;
@@ -994,11 +751,6 @@ tbody tr:hover td {
 
     .sidebar .logo {
         margin-bottom: 16px;
-    }
-
-    .btn-ajuda {
-        width: auto;
-        margin-top: 16px;
     }
 
     .menu {
@@ -1026,20 +778,11 @@ tbody tr:hover td {
         grid-template-columns: 1fr;
     }
 
-    .modal .modal-acoes {
-        grid-template-columns: 1fr;
-    }
-
     .form-acoes {
         flex-direction: column-reverse;
     }
 
     .form-acoes .btn {
         width: 100%;
-    }
-
-    .notificacoes {
-        right: 16px;
-        bottom: 16px;
     }
 }

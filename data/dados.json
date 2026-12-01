@@ -1,107 +1,100 @@
 {
-  "atletas": [
-    {
-      "id": 1,
-      "idade": 32,
-      "cpf": "111.111.111-11",
-      "nome": "Ana Souza",
-      "nacionalidade": "Brasileira",
-      "email": "ana.souza@email.com",
-      "modalidade": "Maratona",
-      "peso": 58.5
-    },
-    {
-      "id": 2,
-      "idade": 41,
-      "cpf": "222.222.222-22",
-      "nome": "Bruno Lima",
-      "nacionalidade": "Brasileira",
-      "email": "bruno.lima@email.com",
-      "modalidade": "Maratona",
-      "peso": 74.2
-    },
-    {
-      "id": 3,
-      "idade": 27,
-      "cpf": "333.333.333-33",
-      "nome": "Carla Dias",
-      "nacionalidade": "Brasileira",
-      "email": "carla.dias@email.com",
-      "modalidade": "Trail Running",
-      "peso": 60.0
-    },
-    {
-      "id": 4,
-      "idade": 35,
-      "cpf": "444.444.444-44",
-      "nome": "Diego Alves",
-      "nacionalidade": "Brasileira",
-      "email": "diego.alves@email.com",
-      "modalidade": "Trail Running",
-      "peso": 68.7
-    }
-  ],
-  "competicoes": [
-    {
-      "tipo": "Maratona",
-      "id": 1,
-      "maxParticipantes": 500,
-      "horario": "07:00",
-      "data": "15/03/2026",
-      "nome": "Maratona de Vitoria",
-      "local": "Vitoria - ES",
-      "distancia": 42.195,
-      "altimetria": 180.0,
-      "objetivo": "Percurso urbano plano",
-      "fechamentoVias": "06:00 as 12:00",
-      "pontosHidratacao": 8
-    },
-    {
-      "tipo": "Maratona",
-      "id": 2,
-      "maxParticipantes": 300,
-      "horario": "06:30",
-      "data": "10/05/2026",
-      "nome": "Maratona do Litoral",
-      "local": "Guarapari - ES",
-      "distancia": 42.195,
-      "altimetria": 250.0,
-      "objetivo": "Percurso urbano com vista para o mar",
-      "fechamentoVias": "05:30 as 13:00",
-      "pontosHidratacao": 10
-    },
-    {
-      "tipo": "TrailRunning",
-      "id": 3,
-      "maxParticipantes": 200,
-      "horario": "08:00",
-      "data": "21/06/2026",
-      "nome": "Trail das Pedras",
-      "local": "Santa Teresa - ES",
-      "distancia": 25.0,
-      "altimetria": 1200.0,
-      "checkPoint": "CP1 - Mirante",
-      "grauDificuldade": "Dificil",
-      "climaEsperado": "Sol com nuvens"
-    },
-    {
-      "tipo": "TrailRunning",
-      "id": 4,
-      "maxParticipantes": 150,
-      "horario": "05:00",
-      "data": "12/09/2026",
-      "nome": "Ultra Trail Capixaba",
-      "local": "Venda Nova do Imigrante - ES",
-      "distancia": 50.0,
-      "altimetria": 2600.0,
-      "checkPoint": "CP2 - Pedra do Elefante",
-      "grauDificuldade": "Muito dificil",
-      "climaEsperado": "Neblina e chuva"
-    }
-  ],
-  "inscricoes": [
-    { "competicaoId": 1, "atletaId": 1 },
-    { "competicaoId": 1, "atletaId": 2 },
-    { "competicaoId": 3, "atletaId": 3 }
-  ]
+    "atletas": [
+        {
+            "id": 1,
+            "nome": "Ana Souza",
+            "idade": 32,
+            "documento": "11111111111",
+            "nacionalidade": "Brasileira",
+            "modalidade": "Maratona"
+        },
+        {
+            "id": 2,
+            "nome": "Bruno Lima",
+            "idade": 28,
+            "documento": "22222222222",
+            "nacionalidade": "Brasileiro",
+            "modalidade": "Trail Running"
+        },
+        {
+            "id": 3,
+            "nome": "Carla Mendes",
+            "idade": 41,
+            "documento": "33333333333",
+            "nacionalidade": "Brasileira",
+            "modalidade": "Maratona"
+        },
+        {
+            "id": 4,
+            "nome": "Diego Rocha",
+            "idade": 35,
+            "documento": "44444444444",
+            "nacionalidade": "Brasileiro",
+            "modalidade": "Trail Running"
+        }
+    ],
+    "competicoes": [
+        {
+            "tipo": "Maratona",
+            "id": 1,
+            "nome": "Maratona da Cidade",
+            "local": "Vitória - ES",
+            "data": "2026-03-15",
+            "horarioInicio": "06:00",
+            "horarioFim": "12:00",
+            "distancia": 42,
+            "maxParticipantes": 500,
+            "pontosHidratacao": 8,
+            "objetivos": "Incentivar a corrida de rua e integrar os atletas da região."
+        },
+        {
+            "tipo": "Maratona",
+            "id": 2,
+            "nome": "Meia Maratona Litorânea",
+            "local": "Vila Velha - ES",
+            "data": "2026-05-10",
+            "horarioInicio": "06:30",
+            "horarioFim": "11:30",
+            "distancia": 21,
+            "maxParticipantes": 300,
+            "pontosHidratacao": 5,
+            "objetivos": "Promover a prática esportiva na orla com percurso de 21 km."
+        },
+        {
+            "tipo": "TrailRunning",
+            "id": 3,
+            "nome": "Trail das Pedras",
+            "local": "Santa Teresa - ES",
+            "data": "2026-06-21",
+            "horarioInicio": "07:00",
+            "horarioFim": "13:00",
+            "distancia": 25,
+            "maxParticipantes": 200,
+            "grauDificuldade": "Difícil",
+            "quantidadeCheckpoints": 5
+        },
+        {
+            "tipo": "TrailRunning",
+            "id": 4,
+            "nome": "Trail da Mata",
+            "local": "Domingos Martins - ES",
+            "data": "2026-08-09",
+            "horarioInicio": "07:30",
+            "horarioFim": "12:30",
+            "distancia": 15,
+            "maxParticipantes": 150,
+            "grauDificuldade": "Moderado",
+            "quantidadeCheckpoints": 3
+        }
+    ],
+    "inscricoes": [
+        {
+            "atletaId": 1,
+            "competicaoId": 1
+        },
+        {
+            "atletaId": 2,
+            "competicaoId": 3
+        }
+    ]
 }
