@@ -31,6 +31,10 @@ function ajustarCamposEspecificos() {
     visao.mostrar("#campoObjetivos", tipo === "Maratona");
     visao.mostrar("#campoGrauDificuldade", tipo === "TrailRunning");
     visao.mostrar("#campoQuantidadeCheckpoints", tipo === "TrailRunning");
+    visao.elemento("#compPontosHidratacao").required = tipo === "Maratona";
+    visao.elemento("#compObjetivos").required = tipo === "Maratona";
+    visao.elemento("#compGrauDificuldade").required = tipo === "TrailRunning";
+    visao.elemento("#compQuantidadeCheckpoints").required = tipo === "TrailRunning";
 }
 
 function desenharLista(competicoes, mensagemVazia) {
@@ -92,6 +96,7 @@ function salvarCompeticao(evento) {
     const maxParticipantes = visao.valor("#compMaxParticipantes");
     const pontosHidratacao = visao.valor("#compPontosHidratacao");
     const objetivos = visao.valor("#compObjetivos");
+    const grauDificuldade = visao.valor("#compGrauDificuldade");
     const quantidadeCheckpoints = visao.valor("#compQuantidadeCheckpoints");
 
     if (tipo === "") {
@@ -121,14 +126,17 @@ function salvarCompeticao(evento) {
     } else if (Number(maxParticipantes) <= 0) {
         alert("O máximo de participantes deve ser maior que zero.");
         visao.elemento("#compMaxParticipantes").focus();
-    } else if (tipo === "Maratona" && !(Number(pontosHidratacao) >= 0)) {
-        alert("Os pontos de hidratação não podem ser negativos.");
+    } else if (tipo === "Maratona" && (pontosHidratacao.trim() === "" || !(Number(pontosHidratacao) >= 0))) {
+        alert("Informe os pontos de hidratação. O valor deve ser igual ou maior que zero.");
         visao.elemento("#compPontosHidratacao").focus();
     } else if (tipo === "Maratona" && objetivos.trim() === "") {
         alert("Informe os objetivos da maratona.");
         visao.elemento("#compObjetivos").focus();
-    } else if (tipo === "TrailRunning" && !(Number(quantidadeCheckpoints) >= 0)) {
-        alert("A quantidade de checkpoints não pode ser menor que zero.");
+    } else if (tipo === "TrailRunning" && grauDificuldade.trim() === "") {
+        alert("Informe o grau de dificuldade do Trail Running.");
+        visao.elemento("#compGrauDificuldade").focus();
+    } else if (tipo === "TrailRunning" && (quantidadeCheckpoints.trim() === "" || !(Number(quantidadeCheckpoints) >= 0))) {
+        alert("Informe a quantidade de checkpoints. O valor deve ser igual ou maior que zero.");
         visao.elemento("#compQuantidadeCheckpoints").focus();
     } else {
         let identificador;
@@ -150,7 +158,7 @@ function salvarCompeticao(evento) {
             maxParticipantes: maxParticipantes,
             pontosHidratacao: pontosHidratacao,
             objetivos: objetivos,
-            grauDificuldade: visao.valor("#compGrauDificuldade"),
+            grauDificuldade: grauDificuldade,
             quantidadeCheckpoints: quantidadeCheckpoints
         };
         const competicao = criarCompeticao(objeto);
