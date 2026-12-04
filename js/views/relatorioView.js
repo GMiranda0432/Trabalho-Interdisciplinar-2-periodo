@@ -1,12 +1,5 @@
-/*
- * Controller da página "Relatórios".
- * Três abas: por competição, por atleta e relatório geral. Usa somente a view
- * (Visao) e os controllers existentes (consultar, contagens e os vetores),
- * sem alterar nenhuma regra de negócio.
- */
-
-import { Visao } from "./visao.js";
-import { carregarSistema, salvarSistema } from "./controle.js";
+import { Visao } from "./Visao.js";
+import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
 
@@ -14,7 +7,6 @@ let atletaControl;
 let compControl;
 let inscricaoControl;
 
-/* Preenche os selects de competição e de atleta. */
 function preencherSelects() {
     const opcoesCompeticoes = [];
     const competicoes = compControl.competicoes;
@@ -31,7 +23,6 @@ function preencherSelects() {
     visao.preencherSelect("#relAtleta", opcoesAtletas, "Selecione o atleta", true);
 }
 
-/* Aba "Por competição": resumo da competição e a lista de participantes. */
 function desenharCompeticao() {
     const competicao = compControl.consultar(visao.valor("#relCompeticao"));
 
@@ -77,7 +68,6 @@ function desenharCompeticao() {
     }
 }
 
-/* Aba "Por atleta": competições em que o atleta está inscrito. */
 function desenharAtleta() {
     visao.limparTabela("#tabelaAtletaCompeticoes");
     const atleta = atletaControl.consultar(visao.valor("#relAtleta"));
@@ -104,7 +94,6 @@ function removerAtletaDaCompeticao(atletaId) {
     const competicaoId = visao.valor("#relCompeticao");
     if (confirm("Deseja remover este atleta da competição?")) {
         inscricaoControl.removerInscricao(atletaId, competicaoId);
-        salvarSistema(atletaControl, compControl, inscricaoControl);
         desenharCompeticao();
     }
 }
@@ -113,12 +102,10 @@ function removerCompeticaoDoAtleta(competicaoId) {
     const atletaId = visao.valor("#relAtleta");
     if (confirm("Deseja remover esta competição do atleta?")) {
         inscricaoControl.removerInscricao(atletaId, competicaoId);
-        salvarSistema(atletaControl, compControl, inscricaoControl);
         desenharAtleta();
     }
 }
 
-/* Aba "Relatório Geral": totais e vagas por competição. */
 function desenharGeral() {
     const competicoes = compControl.competicoes;
     visao.escrever("#geralCompeticoes", competicoes.length);
@@ -137,7 +124,6 @@ function desenharGeral() {
     }
 }
 
-/* Marca a aba clicada como ativa e mostra o painel correspondente. */
 function trocarAba(nome) {
     visao.removerClasse("#abaCompeticao", "ativa");
     visao.removerClasse("#abaAtleta", "ativa");

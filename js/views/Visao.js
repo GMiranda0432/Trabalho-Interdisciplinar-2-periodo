@@ -1,9 +1,3 @@
-/*
- * VIEW (camada de visão)
- * Cuida somente da interface: ler campos, escrever textos e montar tabelas/selects.
- * Não contém regras de negócio e não conhece os controllers.
- */
-
 class Visao {
 
     elemento(seletor) {
@@ -87,7 +81,6 @@ class Visao {
         corpo.appendChild(linha);
     }
 
-    /* Adiciona uma linha de aviso ocupando todas as colunas (tabela sem registros). */
     adicionarAviso(seletor, texto, colunas) {
         const corpo = this.elemento(seletor);
         const linha = document.createElement("tr");
@@ -99,7 +92,6 @@ class Visao {
         corpo.appendChild(linha);
     }
 
-    /* Cria um botão que executa a ação informada passando o id do registro. */
     criarBotao(rotulo, id, acao) {
         const botao = document.createElement("button");
         const icone = document.createElement("i");
@@ -127,7 +119,6 @@ class Visao {
         grupo.appendChild(this.criarBotao(rotulo, id, acao));
     }
 
-    /* Preenche um select com as opções informadas ([{valor, texto}]). */
     preencherSelect(seletor, opcoes, textoNeutro, neutroIndisponivel) {
         const select = this.elemento(seletor);
         if (select !== null) {

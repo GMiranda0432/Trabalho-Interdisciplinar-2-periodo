@@ -1,11 +1,5 @@
-/*
- * Controller da tela de Inscrições.
- * Cria a associação entre Atleta e Competicao e lista as inscrições,
- * mostrando os nomes a partir dos identificadores (consultando os arrays).
- */
-
-import { Visao } from "./visao.js";
-import { carregarSistema, salvarSistema } from "./controle.js";
+import { Visao } from "./Visao.js";
+import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
 
@@ -58,7 +52,6 @@ function inscrever(evento) {
         if (mensagem === "Inscrição realizada com sucesso.") {
             visao.removerClasse("#mensagem", "erro");
             visao.adicionarClasse("#mensagem", "sucesso");
-            salvarSistema(atletaControl, compControl, inscricaoControl);
         } else {
             visao.removerClasse("#mensagem", "sucesso");
             visao.adicionarClasse("#mensagem", "erro");

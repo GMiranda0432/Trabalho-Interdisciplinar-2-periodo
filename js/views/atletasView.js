@@ -1,12 +1,5 @@
-/*
- * Controller da tela de Atletas.
- * Liga a view aos controllers de domínio: cadastrar, listar, filtrar,
- * editar (atualizar) e excluir (remover) atletas.
- */
-
-import { Visao } from "./visao.js";
-import { Atleta } from "./model.js";
-import { carregarSistema, salvarSistema } from "./controle.js";
+import { Visao } from "./Visao.js";
+import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
 const MODALIDADES = ["Maratona", "Trail Running"];
@@ -15,7 +8,6 @@ let atletaControl;
 let compControl;
 let inscricaoControl;
 
-/* Guarda a modalidade atual do atleta em edição, para impedir a sua alteração. */
 let modalidadeOriginal = "";
 
 function preencherSelects() {
@@ -69,8 +61,6 @@ function limparFormulario() {
     modalidadeOriginal = "";
 }
 
-/* Valida cada campo com if/else simples, mostrando um alert e focando o campo
-   com problema. Só cadastra/atualiza quando todas as checagens passam. */
 function salvarAtleta(evento) {
     evento.preventDefault();
     const id = visao.valor("#atletaId");
@@ -80,52 +70,30 @@ function salvarAtleta(evento) {
     const nacionalidade = visao.valor("#atletaNacionalidade");
     const modalidade = visao.valor("#atletaModalidade");
 
-    /* Verifica se o documento tem exatamente 11 dígitos numéricos (CPF). */
-    let documentoNumerico = true;
-    if (documento.length !== 11) {
-        documentoNumerico = false;
+    const mapaCampos = {
+        nome: "#atletaNome",
+        idade: "#atletaIdade",
+        documento: "#atletaDocumento",
+        nacionalidade: "#atletaNacionalidade",
+        modalidade: "#atletaModalidade"
+    };
+
+    let resultado;
+    if (id === "") {
+        resultado = atletaControl.cadastrarAtleta(nome, idade, documento, nacionalidade, modalidade);
     } else {
-        for (let i = 0; i < documento.length; i++) {
-            const caractere = documento[i];
-            if (caractere < "0" || caractere > "9") {
-                documentoNumerico = false;
-            }
-        }
+        resultado = atletaControl.atualizarAtleta(id, nome, idade, documento, nacionalidade, modalidade, modalidadeOriginal);
     }
 
-    if (nome.trim() === "") {
-        alert("Informe o nome do atleta.");
-        visao.elemento("#atletaNome").focus();
-    } else if (!(Number(idade) >= 18)) {
-        alert("A idade deve ser maior ou igual a 18 anos.");
-        visao.elemento("#atletaIdade").focus();
-    } else if (documento.trim() === "") {
-        alert("Informe o documento (CPF) do atleta.");
-        visao.elemento("#atletaDocumento").focus();
-    } else if (!documentoNumerico) {
-        alert("O documento deve ter 11 dígitos numéricos (CPF).");
-        visao.elemento("#atletaDocumento").focus();
-    } else if (atletaControl.documentoJaExiste(documento, id)) {
-        alert("Já existe um atleta cadastrado com este documento.");
-        visao.elemento("#atletaDocumento").focus();
-    } else if (nacionalidade.trim() === "") {
-        alert("Informe a nacionalidade do atleta.");
-        visao.elemento("#atletaNacionalidade").focus();
-    } else if (modalidade === "") {
-        alert("Selecione a modalidade do atleta.");
-        visao.elemento("#atletaModalidade").focus();
-    } else if (id !== "" && modalidade !== modalidadeOriginal) {
-        alert("A modalidade do atleta não pode ser alterada na edição.");
-        visao.elemento("#atletaModalidade").focus();
-    } else {
-        if (id === "") {
-            atletaControl.cadastrar(new Atleta(atletaControl.proximoId(), nome, idade, documento, nacionalidade, modalidade));
-        } else {
-            atletaControl.atualizar(Number(id), new Atleta(Number(id), nome, idade, documento, nacionalidade, modalidade));
-        }
-        salvarSistema(atletaControl, compControl, inscricaoControl);
+    if (resultado.sucesso) {
         limparFormulario();
         atualizarLista();
+    } else {
+        alert(resultado.mensagem);
+        const seletor = mapaCampos[resultado.campo];
+        if (seletor) {
+            visao.elemento(seletor).focus();
+        }
     }
 }
 
@@ -151,7 +119,6 @@ function excluirAtleta(id) {
         alert("Este atleta possui inscrições e não pode ser excluído.");
     } else if (confirm("Deseja realmente excluir este atleta?")) {
         atletaControl.remover(id);
-        salvarSistema(atletaControl, compControl, inscricaoControl);
         limparFormulario();
         atualizarLista();
     }

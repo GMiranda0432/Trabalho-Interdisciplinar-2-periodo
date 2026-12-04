@@ -1,11 +1,5 @@
-/*
- * Controller da tela de Competições.
- * Usa a hierarquia Competicao -> Maratona / TrailRunning: dependendo da
- * modalidade escolhida, cria a subclasse correspondente (polimorfismo).
- */
-
-import { Visao } from "./visao.js";
-import { criarCompeticao, carregarSistema, salvarSistema } from "./controle.js";
+import { Visao } from "./Visao.js";
+import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
 
@@ -19,12 +13,12 @@ function preencherSelects() {
         { valor: "TrailRunning", texto: "Trail Running" }
     ];
     visao.preencherSelect("#compTipo", opcoes, "Selecione", true);
-    visao.preencherSelect("#filtroModalidade", opcoes, "Todas");
+    visao.preencherSelect("#filtroModalidade", [
+        { valor: "Maratona", texto: "Maratona" },
+        { valor: "Trail Running", texto: "Trail Running" }
+    ], "Todas");
 }
 
-/* Mostra os campos específicos conforme o tipo escolhido (polimorfismo):
-   pontos de hidratação e objetivos na Maratona; grau de dificuldade e
-   quantidade de checkpoints no Trail Running. */
 function ajustarCamposEspecificos() {
     const tipo = visao.valor("#compTipo");
     visao.mostrar("#campoPontosHidratacao", tipo === "Maratona");
@@ -81,97 +75,56 @@ function limparFormulario() {
     ajustarCamposEspecificos();
 }
 
-/* Valida cada campo com if/else simples, mostrando um alert e focando o campo
-   com problema. Só cadastra/atualiza quando todas as checagens passam. */
 function salvarCompeticao(evento) {
     evento.preventDefault();
     const id = visao.valor("#compId");
-    const tipo = visao.valor("#compTipo");
-    const nome = visao.valor("#compNome");
-    const local = visao.valor("#compLocal");
-    const data = visao.valor("#compData");
-    const horarioInicio = visao.valor("#compHorarioInicio");
-    const horarioFim = visao.valor("#compHorarioFim");
-    const distancia = visao.valor("#compDistancia");
-    const maxParticipantes = visao.valor("#compMaxParticipantes");
-    const pontosHidratacao = visao.valor("#compPontosHidratacao");
-    const objetivos = visao.valor("#compObjetivos");
-    const grauDificuldade = visao.valor("#compGrauDificuldade");
-    const quantidadeCheckpoints = visao.valor("#compQuantidadeCheckpoints");
 
-    if (tipo === "") {
-        alert("Selecione a modalidade da competição.");
-        visao.elemento("#compTipo").focus();
-    } else if (nome.trim() === "") {
-        alert("Informe o nome da competição.");
-        visao.elemento("#compNome").focus();
-    } else if (local.trim() === "") {
-        alert("Informe o local da competição.");
-        visao.elemento("#compLocal").focus();
-    } else if (data === "") {
-        alert("Informe a data da competição.");
-        visao.elemento("#compData").focus();
-    } else if (horarioInicio === "") {
-        alert("Informe o horário de início.");
-        visao.elemento("#compHorarioInicio").focus();
-    } else if (horarioFim === "") {
-        alert("Informe o horário de fim.");
-        visao.elemento("#compHorarioFim").focus();
-    } else if (horarioFim <= horarioInicio) {
-        alert("O horário de fim deve ser posterior ao horário de início.");
-        visao.elemento("#compHorarioFim").focus();
-    } else if (Number(distancia) <= 0) {
-        alert("A distância deve ser maior que zero.");
-        visao.elemento("#compDistancia").focus();
-    } else if (Number(maxParticipantes) <= 0) {
-        alert("O máximo de participantes deve ser maior que zero.");
-        visao.elemento("#compMaxParticipantes").focus();
-    } else if (tipo === "Maratona" && (pontosHidratacao.trim() === "" || !(Number(pontosHidratacao) >= 0))) {
-        alert("Informe os pontos de hidratação. O valor deve ser igual ou maior que zero.");
-        visao.elemento("#compPontosHidratacao").focus();
-    } else if (tipo === "Maratona" && objetivos.trim() === "") {
-        alert("Informe os objetivos da maratona.");
-        visao.elemento("#compObjetivos").focus();
-    } else if (tipo === "TrailRunning" && grauDificuldade.trim() === "") {
-        alert("Informe o grau de dificuldade do Trail Running.");
-        visao.elemento("#compGrauDificuldade").focus();
-    } else if (tipo === "TrailRunning" && (quantidadeCheckpoints.trim() === "" || !(Number(quantidadeCheckpoints) >= 0))) {
-        alert("Informe a quantidade de checkpoints. O valor deve ser igual ou maior que zero.");
-        visao.elemento("#compQuantidadeCheckpoints").focus();
+    const dados = {
+        tipo: visao.valor("#compTipo"),
+        nome: visao.valor("#compNome"),
+        local: visao.valor("#compLocal"),
+        data: visao.valor("#compData"),
+        horarioInicio: visao.valor("#compHorarioInicio"),
+        horarioFim: visao.valor("#compHorarioFim"),
+        distancia: visao.valor("#compDistancia"),
+        maxParticipantes: visao.valor("#compMaxParticipantes"),
+        pontosHidratacao: visao.valor("#compPontosHidratacao"),
+        objetivos: visao.valor("#compObjetivos"),
+        grauDificuldade: visao.valor("#compGrauDificuldade"),
+        quantidadeCheckpoints: visao.valor("#compQuantidadeCheckpoints")
+    };
+
+    const mapaCampos = {
+        tipo: "#compTipo",
+        nome: "#compNome",
+        local: "#compLocal",
+        data: "#compData",
+        horarioInicio: "#compHorarioInicio",
+        horarioFim: "#compHorarioFim",
+        distancia: "#compDistancia",
+        maxParticipantes: "#compMaxParticipantes",
+        pontosHidratacao: "#compPontosHidratacao",
+        objetivos: "#compObjetivos",
+        grauDificuldade: "#compGrauDificuldade",
+        quantidadeCheckpoints: "#compQuantidadeCheckpoints"
+    };
+
+    let resultado;
+    if (id === "") {
+        resultado = compControl.cadastrarCompeticao(dados);
     } else {
-        let identificador;
-        if (id === "") {
-            identificador = compControl.proximoId();
-        } else {
-            identificador = Number(id);
-        }
+        resultado = compControl.atualizarCompeticao(id, dados);
+    }
 
-        const objeto = {
-            tipo: tipo,
-            id: identificador,
-            nome: nome,
-            local: local,
-            data: data,
-            horarioInicio: horarioInicio,
-            horarioFim: horarioFim,
-            distancia: distancia,
-            maxParticipantes: maxParticipantes,
-            pontosHidratacao: pontosHidratacao,
-            objetivos: objetivos,
-            grauDificuldade: grauDificuldade,
-            quantidadeCheckpoints: quantidadeCheckpoints
-        };
-        const competicao = criarCompeticao(objeto);
-
-        if (id === "") {
-            compControl.cadastrar(competicao);
-        } else {
-            compControl.atualizar(identificador, competicao);
-        }
-
-        salvarSistema(atletaControl, compControl, inscricaoControl);
+    if (resultado.sucesso) {
         limparFormulario();
         atualizarLista();
+    } else {
+        alert(resultado.mensagem);
+        const seletor = mapaCampos[resultado.campo];
+        if (seletor) {
+            visao.elemento(seletor).focus();
+        }
     }
 }
 
@@ -204,7 +157,6 @@ function excluirCompeticao(id) {
         alert("Esta competição possui inscrições e não pode ser excluída.");
     } else if (confirm("Deseja realmente excluir esta competição?")) {
         compControl.remover(id);
-        salvarSistema(atletaControl, compControl, inscricaoControl);
         limparFormulario();
         atualizarLista();
     }

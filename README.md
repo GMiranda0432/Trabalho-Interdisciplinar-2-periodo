@@ -1,3 +1,7 @@
+LINK pós-apresentação: google excel
+
+https://docs.google.com/spreadsheets/d/12SRJhGL3_7rnNCUbKOt0ssJdNX6RMrZtdo8ybinZJO0/edit?usp=sharing
+
 # Pangeia
 
 Sistema simples para gestão de atletas, competições e inscrições em corridas.
@@ -50,3 +54,8 @@ Como o projeto utiliza módulos JavaScript e importa um arquivo JSON, abra-o por
 1. Abra a pasta do projeto no VS Code.
 2. Execute o arquivo `index.html` com o Live Server.
 3. Acesse o endereço exibido pelo servidor.
+
+
+LINK pós-apresentação: google excel
+
+https://docs.google.com/spreadsheets/d/12SRJhGL3_7rnNCUbKOt0ssJdNX6RMrZtdo8ybinZJO0/edit?usp=sharing
