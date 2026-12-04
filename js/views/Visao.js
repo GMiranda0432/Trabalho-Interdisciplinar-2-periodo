@@ -16,7 +16,7 @@ class Visao {
     definirValor(seletor, valor) {
         const elemento = this.elemento(seletor);
         if (elemento !== null) {
-            elemento.value = valor;
+            elemento.value = (valor === null || valor === undefined) ? "" : valor;
         }
     }
 

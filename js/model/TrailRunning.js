@@ -31,22 +31,9 @@ class TrailRunning extends Competicao {
         return "Trail Running";
     }
 
-    toString() {
-        return "TrailRunning{" + super.toString() + ", grauDificuldade='" + this.#grauDificuldade +
-            "', quantidadeCheckpoints=" + this.#quantidadeCheckpoints + "}";
-    }
-
     toJSON() {
         return {
-            tipo: "TrailRunning",
-            id: this.id,
-            nome: this.nome,
-            local: this.local,
-            data: this.data,
-            horarioInicio: this.horarioInicio,
-            horarioFim: this.horarioFim,
-            distancia: this.distancia,
-            maxParticipantes: this.maxParticipantes,
+            ...super.toJSON(),
             grauDificuldade: this.#grauDificuldade,
             quantidadeCheckpoints: this.#quantidadeCheckpoints
         };

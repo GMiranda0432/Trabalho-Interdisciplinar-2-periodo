@@ -6,7 +6,8 @@ import DADOS_INICIAIS from "../../data/dados.json" with { type: "json" };
 const CHAVE_COMPETICOES = "competicoes";
 
 function criarCompeticao(objeto) {
-    if (objeto.tipo === "Maratona") {
+    const tipo = objeto.tipo || objeto.modalidade;
+    if (tipo === "Maratona") {
         return new Maratona(objeto.id, objeto.nome, objeto.local, objeto.data,
             objeto.distancia, objeto.maxParticipantes, objeto.horarioInicio, objeto.horarioFim,
             objeto.pontosHidratacao, objeto.objetivos);
@@ -58,19 +59,11 @@ class CompeticaoController {
 
     #toDTO(competicao) {
         return {
-            id: competicao.id,
-            nome: competicao.nome,
-            local: competicao.local,
-            data: competicao.data,
-            horarioInicio: competicao.horarioInicio,
-            horarioFim: competicao.horarioFim,
-            distancia: competicao.distancia,
-            maxParticipantes: competicao.maxParticipantes,
-            modalidade: competicao.modalidade,
-            pontosHidratacao: competicao.pontosHidratacao,
-            objetivos: competicao.objetivos,
-            grauDificuldade: competicao.grauDificuldade,
-            quantidadeCheckpoints: competicao.quantidadeCheckpoints
+            pontosHidratacao: "",
+            objetivos: "",
+            grauDificuldade: "",
+            quantidadeCheckpoints: "",
+            ...competicao.toJSON()
         };
     }
 

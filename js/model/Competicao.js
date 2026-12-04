@@ -24,9 +24,7 @@ class Competicao {
         return this.#id;
     }
 
-    set id(valor) {
-        this.#id = Number(valor);
-    }
+    // id não possui setter: atributo de identidade, imutável.
 
     get nome() {
         return this.#nome;
@@ -88,27 +86,8 @@ class Competicao {
         return "Competição";
     }
 
-    get pontosHidratacao() {
-        return 0;
-    }
-
-    get grauDificuldade() {
-        return "";
-    }
-
-    get objetivos() {
-        return "";
-    }
-
-    get quantidadeCheckpoints() {
-        return 0;
-    }
-
     toString() {
-        return "Competicao{id=" + this.#id + ", nome='" + this.#nome + "', local='" + this.#local +
-            "', data='" + this.#data + "', horarioInicio='" + this.#horarioInicio +
-            "', horarioFim='" + this.#horarioFim + "', distancia=" + this.#distancia +
-            ", maxParticipantes=" + this.#maxParticipantes + "}";
+        return "Competicao{" + JSON.stringify(this.toJSON()) + "}";
     }
 
     toJSON() {
@@ -120,7 +99,8 @@ class Competicao {
             horarioInicio: this.#horarioInicio,
             horarioFim: this.#horarioFim,
             distancia: this.#distancia,
-            maxParticipantes: this.#maxParticipantes
+            maxParticipantes: this.#maxParticipantes,
+            modalidade: this.modalidade
         };
     }
 }

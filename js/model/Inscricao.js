@@ -12,17 +12,13 @@ class Inscricao {
         return this.#atletaId;
     }
 
-    set atletaId(valor) {
-        this.#atletaId = Number(valor);
-    }
+    // atletaId não possui setter: atributo de identidade, imutável.
 
     get competicaoId() {
         return this.#competicaoId;
     }
 
-    set competicaoId(valor) {
-        this.#competicaoId = Number(valor);
-    }
+    // competicaoId não possui setter: atributo de identidade, imutável.
 
     toString() {
         return "Inscricao{atletaId=" + this.#atletaId + ", competicaoId=" + this.#competicaoId + "}";

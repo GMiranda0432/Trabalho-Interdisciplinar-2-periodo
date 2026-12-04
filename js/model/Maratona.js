@@ -31,22 +31,9 @@ class Maratona extends Competicao {
         return "Maratona";
     }
 
-    toString() {
-        return "Maratona{" + super.toString() + ", pontosHidratacao=" + this.#pontosHidratacao +
-            ", objetivos='" + this.#objetivos + "'}";
-    }
-
     toJSON() {
         return {
-            tipo: "Maratona",
-            id: this.id,
-            nome: this.nome,
-            local: this.local,
-            data: this.data,
-            horarioInicio: this.horarioInicio,
-            horarioFim: this.horarioFim,
-            distancia: this.distancia,
-            maxParticipantes: this.maxParticipantes,
+            ...super.toJSON(),
             pontosHidratacao: this.#pontosHidratacao,
             objetivos: this.#objetivos
         };
