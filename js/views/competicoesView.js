@@ -2,10 +2,11 @@ import { Visao } from "./Visao.js";
 import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
+const MENSAGENS_EXCLUSAO_COMPETICAO = {
+    COMPETICAO_COM_INSCRICOES: "Esta competição possui inscrições e não pode ser excluída."
+};
 
 let compControl;
-let atletaControl;
-let inscricaoControl;
 
 function preencherSelects() {
     const opcoes = [
@@ -153,10 +154,18 @@ function editarCompeticao(id) {
 }
 
 function excluirCompeticao(id) {
-    if (inscricaoControl.possuiInscricaoDeCompeticao(id)) {
-        alert("Esta competição possui inscrições e não pode ser excluída.");
-    } else if (confirm("Deseja realmente excluir esta competição?")) {
-        compControl.remover(id);
+    const validacao = compControl.validarRemocao(id);
+    if (validacao !== "COMPETICAO_LIBERADA_PARA_EXCLUSAO") {
+        alert(MENSAGENS_EXCLUSAO_COMPETICAO[validacao]);
+        return;
+    }
+
+    if (confirm("Deseja realmente excluir esta competição?")) {
+        const resultado = compControl.remover(id);
+        if (resultado !== "COMPETICAO_EXCLUIDA") {
+            alert(MENSAGENS_EXCLUSAO_COMPETICAO[resultado]);
+            return;
+        }
         limparFormulario();
         atualizarLista();
     }
@@ -165,8 +174,6 @@ function excluirCompeticao(id) {
 function iniciar() {
     const sistema = carregarSistema();
     compControl = sistema.compControl;
-    atletaControl = sistema.atletaControl;
-    inscricaoControl = sistema.inscricaoControl;
 
     preencherSelects();
     ajustarCamposEspecificos();

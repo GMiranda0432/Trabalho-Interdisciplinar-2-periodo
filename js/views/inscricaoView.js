@@ -2,6 +2,12 @@ import { Visao } from "./Visao.js";
 import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
+const MENSAGENS_INSCRICAO = {
+    MODALIDADE_INCOMPATIVEL: "A modalidade do atleta é incompatível com a competição.",
+    INSCRICAO_DUPLICADA: "Este atleta já está inscrito nesta competição.",
+    LIMITE_ATINGIDO: "O limite de participantes desta competição foi atingido.",
+    INSCRICAO_REALIZADA: "Inscrição realizada com sucesso."
+};
 
 let atletaControl;
 let compControl;
@@ -47,9 +53,9 @@ function inscrever(evento) {
     const competicao = compControl.consultar(visao.valor("#competicaoInscricao"));
 
     if (atleta !== null && competicao !== null) {
-        const mensagem = inscricaoControl.inscrever(atleta, competicao);
-        visao.escrever("#mensagem", mensagem);
-        if (mensagem === "Inscrição realizada com sucesso.") {
+        const codigo = inscricaoControl.inscrever(atleta, competicao);
+        visao.escrever("#mensagem", MENSAGENS_INSCRICAO[codigo]);
+        if (codigo === "INSCRICAO_REALIZADA") {
             visao.removerClasse("#mensagem", "erro");
             visao.adicionarClasse("#mensagem", "sucesso");
         } else {

@@ -24,7 +24,7 @@ function preencherSelects() {
 }
 
 function desenharCompeticao() {
-    const competicao = compControl.consultar(visao.valor("#relCompeticao"));
+    const relatorio = compControl.gerarRelatorioPorCompeticao(visao.valor("#relCompeticao"));
 
     let modalidade = "-";
     let data = "-";
@@ -33,13 +33,14 @@ function desenharCompeticao() {
     let limite = "-";
     let inscritos = 0;
 
-    if (competicao !== null) {
+    if (relatorio !== null) {
+        const competicao = relatorio.competicao;
         modalidade = competicao.modalidade;
         data = competicao.data;
         distancia = competicao.distancia + " km";
         local = competicao.local;
         limite = competicao.maxParticipantes;
-        inscritos = inscricaoControl.contarPorCompeticao(competicao.id);
+        inscritos = relatorio.inscritos;
     }
 
     visao.escrever("#relModalidade", modalidade);
@@ -50,43 +51,38 @@ function desenharCompeticao() {
     visao.escrever("#relLimite", limite);
 
     visao.limparTabela("#tabelaParticipantes");
-    if (competicao !== null) {
-        if (inscritos === 0) {
-            visao.adicionarAviso("#tabelaParticipantes", "Esta competição ainda não possui inscrições.", 6);
-        } else {
-            const inscricoes = inscricaoControl.filtrarPorCompeticao(competicao.id);
-            for (let i = 0; i < inscricoes.length; i++) {
-                const atleta = atletaControl.consultar(inscricoes[i].atletaId);
-                if (atleta !== null) {
-                    const acoes = visao.criarGrupoAcoes();
-                    visao.adicionarBotaoAoGrupo(acoes, "Excluir", atleta.id, removerAtletaDaCompeticao);
-                    visao.adicionarLinha("#tabelaParticipantes", [atleta.id, atleta.nome,
-                        atleta.idade, atleta.nacionalidade, atleta.modalidade, acoes]);
-                }
-            }
+    if (relatorio === null) {
+        return;
+    }
+    if (relatorio.participantes.length === 0) {
+        visao.adicionarAviso("#tabelaParticipantes", "Esta competição ainda não possui inscrições.", 6);
+    } else {
+        for (let i = 0; i < relatorio.participantes.length; i++) {
+            const atleta = relatorio.participantes[i];
+            const acoes = visao.criarGrupoAcoes();
+            visao.adicionarBotaoAoGrupo(acoes, "Excluir", atleta.id, removerAtletaDaCompeticao);
+            visao.adicionarLinha("#tabelaParticipantes", [atleta.id, atleta.nome,
+                atleta.idade, atleta.nacionalidade, atleta.modalidade, acoes]);
         }
     }
 }
 
 function desenharAtleta() {
     visao.limparTabela("#tabelaAtletaCompeticoes");
-    const atleta = atletaControl.consultar(visao.valor("#relAtleta"));
-    if (atleta !== null) {
-        const inscricoes = inscricaoControl.filtrarPorAtleta(atleta.id);
-        let encontradas = 0;
-        for (let i = 0; i < inscricoes.length; i++) {
-            const competicao = compControl.consultar(inscricoes[i].competicaoId);
-            if (competicao !== null) {
-                const acoes = visao.criarGrupoAcoes();
-                visao.adicionarBotaoAoGrupo(acoes, "Excluir", competicao.id, removerCompeticaoDoAtleta);
-                visao.adicionarLinha("#tabelaAtletaCompeticoes", [competicao.id, competicao.nome,
-                    competicao.modalidade, competicao.data, acoes]);
-                encontradas = encontradas + 1;
-            }
-        }
-        if (encontradas === 0) {
-            visao.adicionarAviso("#tabelaAtletaCompeticoes", "Este atleta não possui inscrições.", 5);
-        }
+    const relatorio = atletaControl.gerarRelatorioPorAtleta(visao.valor("#relAtleta"));
+    if (relatorio === null) {
+        return;
+    }
+    if (relatorio.competicoes.length === 0) {
+        visao.adicionarAviso("#tabelaAtletaCompeticoes", "Este atleta não possui inscrições.", 5);
+        return;
+    }
+    for (let i = 0; i < relatorio.competicoes.length; i++) {
+        const competicao = relatorio.competicoes[i];
+        const acoes = visao.criarGrupoAcoes();
+        visao.adicionarBotaoAoGrupo(acoes, "Excluir", competicao.id, removerCompeticaoDoAtleta);
+        visao.adicionarLinha("#tabelaAtletaCompeticoes", [competicao.id, competicao.nome,
+            competicao.modalidade, competicao.data, acoes]);
     }
 }
 
@@ -107,20 +103,21 @@ function removerCompeticaoDoAtleta(competicaoId) {
 }
 
 function desenharGeral() {
-    const competicoes = compControl.competicoes;
-    visao.escrever("#geralCompeticoes", competicoes.length);
-    visao.escrever("#geralAtletas", atletaControl.atletas.length);
-    visao.escrever("#geralInscricoes", inscricaoControl.inscricoes.length);
+    const relatorio = compControl.gerarRelatorioGeral();
+    visao.escrever("#geralCompeticoes", relatorio.totalCompeticoes);
+    visao.escrever("#geralAtletas", relatorio.totalAtletas);
+    visao.escrever("#geralInscricoes", relatorio.totalInscricoes);
 
     visao.limparTabela("#tabelaGeral");
-    if (competicoes.length === 0) {
+    if (relatorio.competicoes.length === 0) {
         visao.adicionarAviso("#tabelaGeral", "Nenhuma competição cadastrada.", 5);
+        return;
     }
-    for (let i = 0; i < competicoes.length; i++) {
-        const inscritos = inscricaoControl.contarPorCompeticao(competicoes[i].id);
-        const vagas = competicoes[i].maxParticipantes - inscritos;
-        visao.adicionarLinha("#tabelaGeral", [competicoes[i].id, competicoes[i].nome,
-            competicoes[i].modalidade, inscritos, vagas + " de " + competicoes[i].maxParticipantes]);
+    for (let i = 0; i < relatorio.competicoes.length; i++) {
+        const competicao = relatorio.competicoes[i];
+        visao.adicionarLinha("#tabelaGeral", [competicao.id, competicao.nome,
+            competicao.modalidade, competicao.inscritos,
+            competicao.vagasDisponiveis + " de " + competicao.maxParticipantes]);
     }
 }
 

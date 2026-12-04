@@ -128,15 +128,15 @@ class InscricaoController {
 
     inscrever(atleta, competicao) {
         if (atleta.modalidade !== competicao.modalidade) {
-            return "A modalidade do atleta é incompatível com a competição.";
+            return "MODALIDADE_INCOMPATIVEL";
         } else if (this.jaInscrito(atleta.id, competicao.id)) {
-            return "Este atleta já está inscrito nesta competição.";
+            return "INSCRICAO_DUPLICADA";
         } else if (this.contarPorCompeticao(competicao.id) >= competicao.maxParticipantes) {
-            return "O limite de participantes desta competição foi atingido.";
+            return "LIMITE_ATINGIDO";
         } else {
             this.#inscricoes.push(new Inscricao(atleta.id, competicao.id));
             this.#salvarDados();
-            return "Inscrição realizada com sucesso.";
+            return "INSCRICAO_REALIZADA";
         }
     }
 }

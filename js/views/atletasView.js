@@ -3,10 +3,11 @@ import { carregarSistema } from "../controllers/Sistema.js";
 
 const visao = new Visao();
 const MODALIDADES = ["Maratona", "Trail Running"];
+const MENSAGENS_EXCLUSAO_ATLETA = {
+    ATLETA_COM_INSCRICOES: "Este atleta possui inscrições e não pode ser excluído."
+};
 
 let atletaControl;
-let compControl;
-let inscricaoControl;
 
 let modalidadeOriginal = "";
 
@@ -115,10 +116,18 @@ function editarAtleta(id) {
 }
 
 function excluirAtleta(id) {
-    if (inscricaoControl.possuiInscricaoDeAtleta(id)) {
-        alert("Este atleta possui inscrições e não pode ser excluído.");
-    } else if (confirm("Deseja realmente excluir este atleta?")) {
-        atletaControl.remover(id);
+    const validacao = atletaControl.validarRemocao(id);
+    if (validacao !== "ATLETA_LIBERADO_PARA_EXCLUSAO") {
+        alert(MENSAGENS_EXCLUSAO_ATLETA[validacao]);
+        return;
+    }
+
+    if (confirm("Deseja realmente excluir este atleta?")) {
+        const resultado = atletaControl.remover(id);
+        if (resultado !== "ATLETA_EXCLUIDO") {
+            alert(MENSAGENS_EXCLUSAO_ATLETA[resultado]);
+            return;
+        }
         limparFormulario();
         atualizarLista();
     }
@@ -127,8 +136,6 @@ function excluirAtleta(id) {
 function iniciar() {
     const sistema = carregarSistema();
     atletaControl = sistema.atletaControl;
-    compControl = sistema.compControl;
-    inscricaoControl = sistema.inscricaoControl;
 
     preencherSelects();
     visao.elemento("#formAtleta").addEventListener("submit", salvarAtleta);

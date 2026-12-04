@@ -1,4 +1,5 @@
 import { Atleta } from "../model/Atleta.js";
+import { InscricaoController } from "./InscricaoController.js";
 import DADOS_INICIAIS from "../../data/dados.json" with { type: "json" };
 
 const CHAVE_ATLETAS = "atletas";
@@ -6,10 +7,18 @@ const CHAVE_ATLETAS = "atletas";
 class AtletaController {
 
     #atletas;
+    #competicoesControl;
+    #inscricaoControl;
 
-    constructor() {
+    constructor(inscricaoControl = new InscricaoController()) {
         this.#atletas = [];
+        this.#competicoesControl = null;
+        this.#inscricaoControl = inscricaoControl;
         this.#carregarDados();
+    }
+
+    configurarRelatorios(competicoesControl) {
+        this.#competicoesControl = competicoesControl;
     }
 
     #carregarDados() {
@@ -93,6 +102,11 @@ class AtletaController {
     }
 
     remover(id) {
+        const codigo = this.validarRemocao(id);
+        if (codigo !== "ATLETA_LIBERADO_PARA_EXCLUSAO") {
+            return codigo;
+        }
+
         const restantes = [];
         for (let i = 0; i < this.#atletas.length; i++) {
             if (this.#atletas[i].id !== Number(id)) {
@@ -101,6 +115,14 @@ class AtletaController {
         }
         this.#atletas = restantes;
         this.#salvarDados();
+        return "ATLETA_EXCLUIDO";
+    }
+
+    validarRemocao(id) {
+        if (this.#inscricaoControl.possuiInscricaoDeAtleta(id)) {
+            return "ATLETA_COM_INSCRICOES";
+        }
+        return "ATLETA_LIBERADO_PARA_EXCLUSAO";
     }
 
     filtrarPorModalidade(modalidade) {
@@ -111,6 +133,38 @@ class AtletaController {
             }
         }
         return resultado;
+    }
+
+    gerarRelatorioPorAtleta(id) {
+        const atleta = this.consultar(id);
+        if (atleta === null) {
+            return null;
+        }
+
+        const inscricoes = this.#inscricaoControl.filtrarPorAtleta(atleta.id);
+        const competicoes = [];
+        for (let i = 0; i < inscricoes.length; i++) {
+            const competicao = this.#competicoesControl.consultar(inscricoes[i].competicaoId);
+            if (competicao !== null) {
+                competicoes.push({
+                    id: competicao.id,
+                    nome: competicao.nome,
+                    modalidade: competicao.modalidade,
+                    data: competicao.data
+                });
+            }
+        }
+
+        return {
+            atleta: {
+                id: atleta.id,
+                nome: atleta.nome,
+                idade: atleta.idade,
+                nacionalidade: atleta.nacionalidade,
+                modalidade: atleta.modalidade
+            },
+            competicoes: competicoes
+        };
     }
 
     documentoJaExiste(documento, idIgnorar) {

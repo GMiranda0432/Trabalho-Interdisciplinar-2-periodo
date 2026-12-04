@@ -1,5 +1,6 @@
 import { Maratona } from "../model/Maratona.js";
 import { TrailRunning } from "../model/TrailRunning.js";
+import { InscricaoController } from "./InscricaoController.js";
 import DADOS_INICIAIS from "../../data/dados.json" with { type: "json" };
 
 const CHAVE_COMPETICOES = "competicoes";
@@ -19,10 +20,18 @@ function criarCompeticao(objeto) {
 class CompeticaoController {
 
     #competicoes;
+    #atletaControl;
+    #inscricaoControl;
 
-    constructor() {
+    constructor(inscricaoControl = new InscricaoController()) {
         this.#competicoes = [];
+        this.#atletaControl = null;
+        this.#inscricaoControl = inscricaoControl;
         this.#carregarDados();
+    }
+
+    configurarRelatorios(atletaControl) {
+        this.#atletaControl = atletaControl;
     }
 
     #carregarDados() {
@@ -107,6 +116,11 @@ class CompeticaoController {
     }
 
     remover(id) {
+        const codigo = this.validarRemocao(id);
+        if (codigo !== "COMPETICAO_LIBERADA_PARA_EXCLUSAO") {
+            return codigo;
+        }
+
         const restantes = [];
         for (let i = 0; i < this.#competicoes.length; i++) {
             if (this.#competicoes[i].id !== Number(id)) {
@@ -115,6 +129,14 @@ class CompeticaoController {
         }
         this.#competicoes = restantes;
         this.#salvarDados();
+        return "COMPETICAO_EXCLUIDA";
+    }
+
+    validarRemocao(id) {
+        if (this.#inscricaoControl.possuiInscricaoDeCompeticao(id)) {
+            return "COMPETICAO_COM_INSCRICOES";
+        }
+        return "COMPETICAO_LIBERADA_PARA_EXCLUSAO";
     }
 
     filtrarPorModalidade(modalidade) {
@@ -125,6 +147,57 @@ class CompeticaoController {
             }
         }
         return resultado;
+    }
+
+    gerarRelatorioPorCompeticao(id) {
+        const competicao = this.consultar(id);
+        if (competicao === null) {
+            return null;
+        }
+
+        const inscricoes = this.#inscricaoControl.filtrarPorCompeticao(competicao.id);
+        const participantes = [];
+        for (let i = 0; i < inscricoes.length; i++) {
+            const atleta = this.#atletaControl.consultar(inscricoes[i].atletaId);
+            if (atleta !== null) {
+                participantes.push({
+                    id: atleta.id,
+                    nome: atleta.nome,
+                    idade: atleta.idade,
+                    nacionalidade: atleta.nacionalidade,
+                    modalidade: atleta.modalidade
+                });
+            }
+        }
+
+        return {
+            competicao: competicao,
+            inscritos: this.#inscricaoControl.contarPorCompeticao(competicao.id),
+            participantes: participantes
+        };
+    }
+
+    gerarRelatorioGeral() {
+        const competicoes = this.competicoes;
+        const linhas = [];
+        for (let i = 0; i < competicoes.length; i++) {
+            const inscritos = this.#inscricaoControl.contarPorCompeticao(competicoes[i].id);
+            linhas.push({
+                id: competicoes[i].id,
+                nome: competicoes[i].nome,
+                modalidade: competicoes[i].modalidade,
+                inscritos: inscritos,
+                vagasDisponiveis: competicoes[i].maxParticipantes - inscritos,
+                maxParticipantes: competicoes[i].maxParticipantes
+            });
+        }
+
+        return {
+            totalCompeticoes: competicoes.length,
+            totalAtletas: this.#atletaControl.atletas.length,
+            totalInscricoes: this.#inscricaoControl.inscricoes.length,
+            competicoes: linhas
+        };
     }
 
     validar(dados) {
